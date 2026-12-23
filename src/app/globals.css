@@ -300,6 +300,186 @@
   animation: sk-shimmer 1.6s ease-in-out infinite;
 }
 
+/* Cinematic Intro Splash & Split-Curtain Reveal (100% GPU compositor-only — zero blur/reflow) */
+@keyframes sk-ken-burns {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes sk-logo-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sk-tagline-track {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sk-progress-line {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sk-gold-sweep {
+  0% {
+    transform: translate3d(-150%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sk-flare-pan {
+  0% {
+    transform: translate3d(-70%, 0, 0) scaleX(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(170%, 0, 0) scaleX(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes sk-streak {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes sk-float-bokeh {
+  0% {
+    transform: translate3d(0, 10px, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(12px, -28px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes sk-letterbox-top {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sk-letterbox-bot {
+  0% {
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-sk-ken-burns {
+  animation: sk-ken-burns 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.animate-sk-logo-rise {
+  animation: sk-logo-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  will-change: transform, opacity;
+}
+
+.animate-sk-tagline {
+  animation: sk-tagline-track 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  will-change: transform, opacity;
+}
+
+.animate-sk-progress-line {
+  transform-origin: center center;
+  animation: sk-progress-line 1.85s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+  will-change: transform;
+}
+
+.animate-sk-gold-sweep {
+  animation: sk-gold-sweep 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s both;
+  will-change: transform, opacity;
+}
+
+.animate-sk-flare-pan {
+  animation: sk-flare-pan 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;
+  will-change: transform, opacity;
+}
+
+.animate-sk-streak {
+  animation: sk-streak 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sk-bokeh {
+  animation: sk-float-bokeh 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sk-letterbox-top {
+  animation: sk-letterbox-top 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html.sk-no-intro #sk-intro {
+  display: none !important;
+}
+
+.animate-sk-letterbox-bot {
+  animation: sk-letterbox-bot 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

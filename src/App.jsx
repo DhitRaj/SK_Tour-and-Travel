@@ -7,6 +7,7 @@ import Hero from './components/Hero'
 import { Fleet, Packages } from './components/Cards'
 import { Gallery, Why, Reviews, Faq } from './components/Blocks'
 import { Contact, Footer } from './components/Footer'
+import IntroSplash from './components/IntroSplash'
 
 const RoadTrip = dynamic(() => import('./components/RoadTrip'), {
   ssr: false,
@@ -174,6 +175,7 @@ export default function App() {
 
   return (
     <>
+      <IntroSplash />
       {showOffer && <OfferModal onClose={closeOffer} />}
 
       <div className="hidden bg-navy text-xs text-white/90 md:block">
