@@ -3,7 +3,7 @@ import ServiceLandingPage from '../../components/ServiceLandingPage'
 export const metadata = {
   title: 'Lucknow to Varanasi Cab | Kashi Vishwanath & Ganga Aarti Taxi',
   description:
-    'Book Lucknow to Varanasi cab via Purvanchal Expressway starting ₹7,500 (624 km round trip). Clean AC sedans, Innova Crysta, Urbania & Tempo Traveller for Kashi darshan & Sarnath.',
+    'Book Lucknow to Varanasi cab via Purvanchal Expressway starting ₹7,700 (640 km round trip + tolls). Clean AC sedans, Innova Crysta, Urbania & Tempo Traveller for Kashi darshan & Sarnath.',
 }
 
 export default function LucknowToVaranasiPage() {
@@ -13,9 +13,9 @@ export default function LucknowToVaranasiPage() {
       badge="Expressway Spiritual Tour"
       title="Lucknow to Varanasi (Kashi) Cab"
       subtitle="Fast, smooth highway travel from Lucknow to Varanasi via Purvanchal Expressway. Ideal for Kashi Vishwanath Corridor, Dashashwamedh Ghat Ganga Aarti & Sarnath."
-      routeMeta="312 km via Purvanchal Exp · ~5.5 hrs"
-      startingPrice="₹7,500"
-      priceUnit="per sedan (624 km RT)*"
+      routeMeta="~320 km via Purvanchal Exp · ~5.5 hrs"
+      startingPrice="₹7,700"
+      priceUnit="per sedan (640 km RT) + tolls*"
       waMessage="Namaste, mujhe Lucknow se Varanasi (Kashi) cab / 2D-1N package book karna hai."
       highlights={[
         'Smooth high-speed commute via Purvanchal Expressway',
@@ -26,11 +26,11 @@ export default function LucknowToVaranasiPage() {
         '24/7 dispatch support directly on call & WhatsApp',
       ]}
       fares={[
-        ['Swift Dzire / Amaze (Sedan)', '4+1 Seats', '₹7,500* (₹12/km · 624 km RT)'],
-        ['Maruti Ertiga / Carens', '6+1 Seats', '₹8,750* (₹14/km · 624 km RT)'],
-        ['Toyota Innova Crysta', '7+1 Seats', '₹11,250* (₹18/km · 624 km RT)'],
-        ['Force Tempo Traveller', '12–26 Seats', 'From ₹26/km'],
-        ['Force Urbania (VIP)', '10–17 Seats', 'From ₹32/km'],
+        ['Swift Dzire / Amaze (Sedan)', '4+1 Seats', '₹7,700* + Tolls (640 km RT)'],
+        ['Maruti Ertiga / Carens', '6+1 Seats', '₹8,950* + Tolls (640 km RT)'],
+        ['Toyota Innova Crysta', '7+1 Seats', '₹11,500* + Tolls (640 km RT)'],
+        ['Force Tempo Traveller', '12–26 Seats', 'From ₹26/km + Tolls'],
+        ['Force Urbania (VIP)', '10–17 Seats', 'From ₹32/km + Tolls'],
       ]}
       faqs={[
         [

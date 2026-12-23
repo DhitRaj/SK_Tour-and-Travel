@@ -287,7 +287,7 @@ export default function Mascot() {
     `*Trip Type:* ${selectedDest.isLocal ? 'Local / Flat' : roundTrip ? 'Round Trip' : 'One Way'}`,
     `*Vehicle:* ${selectedVeh.title}`,
     `*Billable Distance:* ${fareCalc.minApplied ? `${estimatedKm} km (min ${MIN_OUTSTATION_KM} km/day)` : `~${estimatedKm} km`}`,
-    `*Estimated Fare:* ₹${estimatedFare.toLocaleString('en-IN')}*`,
+    `*Estimated Fare:* ₹${estimatedFare.toLocaleString('en-IN')}* (+ toll/parking actuals)`,
     '──────────────',
     'Please share final confirmation.',
   ].join('\n')
@@ -551,7 +551,7 @@ export default function Mascot() {
                   Confirm Quote on WhatsApp
                 </a>
                 <p className="text-center text-[10px] text-slate-500">
-                  *Approximate estimate. Final quote may vary with tolls, parking &amp; waiting.
+                  *Includes local distance buffer. Toll tax, state tax &amp; parking extra at actuals.
                 </p>
               </div>
             )}

@@ -132,7 +132,7 @@ export default function Hero() {
       ? `Min ${MIN_OUTSTATION_KM} km/day billing`
       : `${isRoundTrip ? 'Round Trip' : 'One Way'} ~${calc.billableKm} km`
     return {
-      label: `${city} (${basis})`,
+      label: `${city} (${basis}) · + Tolls`,
       price: `₹${calc.fare.toLocaleString('en-IN')}*`,
     }
   }, [isAirport, isLocal, form.pkg, form.to, form.from, tab])
@@ -200,7 +200,7 @@ export default function Hero() {
       tab === 1 && `*Return Date:* ${prettyRet || '-'}`,
       `*Pickup Date:* ${prettyDate}`,
       `*Pickup Time:* ${payload.time}`,
-      farePreview && `*Est. Sedan Fare:* ${farePreview.price}`,
+      farePreview && `*Est. Sedan Fare:* ${farePreview.price} (+ toll/parking actuals)`,
       '──────────────',
       'Please confirm availability & final fare.',
     ].filter(Boolean)
