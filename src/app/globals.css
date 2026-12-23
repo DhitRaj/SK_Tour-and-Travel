@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   SK TOUR & TRAVEL — Official Brand Identity Design Tokens
+   Tagline: EXPLORE MORE. TRAVEL BETTER.
+   ========================================================= */
+:root {
+  color-scheme: light;
+
+  /* Bright Sophisticated Brand Palette (Premium Blue + Royal Gold + Warm Ivory) */
+  --navy: #173b5e;        /* Premium Blue — dominant brand color */
+  --navy-deep: #102a44;   /* Deeper Premium Blue for subtle depth & hover */
+  --navy-soft: #265985;   /* Bright sky-blue transition */
+  --gold: #d4af62;        /* Royal Gold — refined luxury accent */
+  --gold-hover: #c39a48;  /* Richer gold hover */
+  --gold-soft: #f5ecd7;   /* Soft warm gold highlight */
+  --ivory: #f7f4ed;       /* Warm Ivory — bright breathing space */
+  --ivory-deep: #ede8dc;  /* Secondary warm ivory surface */
+  --graphite: #252a32;    /* Graphite — crisp accessible body text */
+
+  /* Semantic aliases */
+  --brand: #173b5e;
+  --accent: #d4af62;
+  --ink: #173b5e;
+  --paper: #ede8dc;
+  --line: #ddd5c3;
+  --cream: #f7f4ed;
+  --card: #ffffff;
+  --hero-from: #173b5e;
+  --hero-to: #265985;
+  --tab-active: #173b5e;
+  --cta: #d4af62;
+  --label: #173b5e;
+
+  /* Official Typography */
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-display: "Montserrat", "Poppins", sans-serif;
+  --font-hero: "Montserrat", "Poppins", sans-serif;
+
+  /* Radii & Elevation */
+  --r-card: 18px;
+  --shadow-card: 0 12px 32px -16px rgba(16, 28, 53, 0.22);
+  --header-h: 76px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    overflow-x: clip;
+  }
+
+  /* Hide visible scrollbars globally while preserving full scroll/swipe behavior */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  body {
+    color: var(--graphite);
+    background-color: var(--ivory);
+    background-image:
+      radial-gradient(at 10% 15%, rgba(212, 168, 83, 0.09) 0px, transparent 46%),
+      radial-gradient(at 90% 45%, rgba(20, 36, 43, 0.05) 0px, transparent 44%),
+      radial-gradient(at 30% 85%, rgba(212, 168, 83, 0.08) 0px, transparent 48%);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ink);
+    background-color: var(--card);
+    padding-right: 2.25rem !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23101C35' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+
+  option {
+    background-color: var(--card);
+    color: var(--ink);
+  }
+
+  option:checked {
+    background-color: var(--gold-soft);
+    color: var(--ink);
+  }
+
+  input,
+  textarea {
+    color: var(--graphite);
+  }
+
+  ::placeholder {
+    color: #6b7280;
+    opacity: 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1220px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold tracking-wide transition active:translate-y-px;
+  }
+
+  .btn-wa {
+    @apply btn bg-[#15803d] text-white hover:bg-[#166534];
+  }
+
+  /* Royal Gold CTA with high-contrast Midnight Navy text (AAA contrast) */
+  .btn-cta {
+    @apply btn font-bold shadow-sm hover:brightness-95;
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .btn-cta:hover {
+    background: var(--gold-hover);
+  }
+
+  .section {
+    @apply py-14 sm:py-16 lg:py-24;
+  }
+
+  .field {
+    @apply min-h-[44px] w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-base text-[var(--graphite)] outline-none transition sm:text-sm;
+  }
+
+  .field:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 98, 0.25);
+  }
+
+  /* Architectural Clean Luxury Surfaces (flat, crisp, zero AI blur soup) */
+  .glass-card {
+    background-color: #ffffff;
+    border: 1px solid #e2ddd1;
+    box-shadow: 0 4px 20px -10px rgba(2, 18, 44, 0.12);
+  }
+
+  .glass-dark {
+    background: linear-gradient(160deg, #1d4973 0%, #173b5e 100%);
+    border: 1px solid rgba(212, 175, 98, 0.35);
+    box-shadow: 0 12px 28px -14px rgba(23, 59, 94, 0.38);
+  }
+
+  .font-hero {
+    font-family: var(--font-hero);
+  }
+
+  .h-sec {
+    font-family: var(--font-hero);
+    font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+}
+
+/* Smooth Guide Character & Hero Motion */
+@keyframes g-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes g-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4px) scaleY(1.012);
+  }
+}
+
+@keyframes rt-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes hero-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-g-pop {
+  animation: g-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-g-breathe {
+  animation: g-breathe 3.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.animate-rt-twinkle {
+  animation: rt-twinkle 3.2s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.animate-hero-in {
+  opacity: 0;
+  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
