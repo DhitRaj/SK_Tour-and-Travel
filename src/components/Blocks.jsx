@@ -149,7 +149,7 @@ export function Gallery() {
             </span>
             <a
               href={wa(
-                `Namaste, mujhe aapki fleet & trip photos pasand aayi — cab book karni hai. (Source: Gallery)`
+                'Namaste *SK TOUR & TRAVEL*,\nI saw your fleet & trip gallery and want to book a cab.\nPlease share rates & availability.'
               )}
               target="_blank"
               rel="noopener noreferrer"

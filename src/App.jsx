@@ -324,7 +324,7 @@ export default function App() {
           Call Now
         </a>
         <a
-          href={wa('Namaste, mujhe Lucknow se cab book karni hai. (Source: Mobile Bar)')}
+          href={wa('Namaste *SK TOUR & TRAVEL*,\nI want to book a cab in Lucknow. Please share details.')}
           target="_blank"
           rel="noopener noreferrer"
           className="flex min-h-[40px] items-center justify-center rounded-lg bg-[#15803d] text-xs font-bold text-white transition active:scale-95"

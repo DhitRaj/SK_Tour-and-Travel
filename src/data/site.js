@@ -94,7 +94,17 @@ export const billingTerms = [
 ]
 
 export const wa = (msg) =>
-  `https://wa.me/${site.wa}?text=${encodeURIComponent(String(msg || '').trim().slice(0, 500))}`
+  `https://wa.me/${site.wa}?text=${encodeURIComponent(String(msg || '').trim().slice(0, 750))}`
+
+export const mailto = (subject, body) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(String(subject || '').trim().slice(0, 120))}&body=${encodeURIComponent(String(body || '').trim().slice(0, 1200))}`
+
+export const formatDateIN = (isoDate) => {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '-'
+  const [y, m, d] = isoDate.split('-').map(Number)
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  return `${String(d).padStart(2, '0')} ${months[m - 1] || m} ${y}`
+}
 
 export const nav = [
   ['Home', '#home'],

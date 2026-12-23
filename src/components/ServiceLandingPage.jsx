@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { billingTerms, site, wa } from '../data/site'
+import { billingTerms, mailto, site, wa } from '../data/site'
 
 const RELATED_LINKS = [
   ['Lucknow to Ayodhya Cab', '/lucknow-to-ayodhya-cab'],
@@ -173,7 +173,13 @@ export default function ServiceLandingPage({
                 </a>
               </p>
               <p className="mt-1 break-all text-sm">
-                <b>Email:</b> {site.email}
+                <b>Email:</b>{' '}
+                <a
+                  href={mailto(`Inquiry: ${title}`, waMessage)}
+                  className="underline hover:text-gold"
+                >
+                  {site.email}
+                </a>
               </p>
               <a
                 href={wa(waMessage)}

@@ -73,35 +73,35 @@ const QUICK_GOALS = [
     label: 'Airport Drop / Pickup',
     desc: 'Amausi Airport flat rate ₹799 se start',
     target: '#booking',
-    msg: 'Namaste, mujhe Lucknow Airport pickup/drop cab chahiye. (Source: Yatra Guide)',
+    msg: 'Namaste *SK TOUR & TRAVEL*,\nI need a *Lucknow Airport pickup/drop* cab.\nPlease confirm availability.',
     reply: 'Airport cab 15 min pehle pahunchti hai! ₹799 flat se start.',
   },
   {
     label: 'Family Ayodhya Darshan',
     desc: 'NH-27 se Same-day Ram Mandir return',
     target: '#packages',
-    msg: 'Namaste, mujhe Lucknow se Ayodhya Same Day Return cab book karni hai. (Source: Yatra Guide)',
+    msg: 'Namaste *SK TOUR & TRAVEL*,\nI want to book the *Lucknow to Ayodhya Same Day Return* cab.\nPlease share details.',
     reply: 'Badhiya choice! Subah 6 baje niklo — aaram se darshan aur Saryu Aarti!',
   },
   {
     label: 'Varanasi & Kashi (2D/1N)',
     desc: 'Kashi Vishwanath, Ganga Aarti & Sarnath',
     target: '#packages',
-    msg: 'Namaste, mujhe Varanasi 2 Days / 1 Night package ki details chahiye. (Source: Yatra Guide)',
+    msg: 'Namaste *SK TOUR & TRAVEL*,\nI want details for the *Varanasi 2 Days / 1 Night* package.',
     reply: 'Purvanchal Expressway se fast safar! 5:15 PM tak ghat pahunch jao.',
   },
   {
     label: 'Group Yatra (10–26 Seats)',
     desc: 'Force Urbania VIP & Tempo Traveller',
     target: '#fleet',
-    msg: 'Namaste, mujhe group trip ke liye Urbania / Tempo Traveller chahiye. (Source: Yatra Guide)',
+    msg: 'Namaste *SK TOUR & TRAVEL*,\nI need a *Force Urbania / Tempo Traveller* for a group trip.\nPlease share quote.',
     reply: '10–17 VIP comfort ke liye Urbania, aur 12–26 ke liye Tempo best hai!',
   },
   {
     label: 'Wedding / Event Bus',
     desc: '35 / 45 / 52 Seater AC Luxury Coach',
     target: '#contact',
-    msg: 'Namaste, mujhe shaadi/event ke liye AC tourist bus ka quote chahiye. (Source: Yatra Guide)',
+    msg: 'Namaste *SK TOUR & TRAVEL*,\nI need a quote for an *AC Tourist Bus* (wedding/event).',
     reply: 'Air-suspension luxury buses available hain — custom quote ke liye WhatsApp karo!',
   },
 ]
@@ -293,10 +293,18 @@ export default function Mascot() {
     return Math.round((estimatedKm * selectedVeh.perKm) / 50) * 50
   }, [selectedDest, selectedVeh, estimatedKm])
 
-  const calcWaMsg = `Hi ${site.name}, I used the website Fare Guide (Source: Fare Calc):\nRoute: Lucknow to ${selectedDest.label}\nTrip: ${selectedDest.isLocal ? 'Local / Flat' : roundTrip ? 'Round Trip' : 'One Way'
-    }\nVehicle: ${selectedVeh.title}\nApprox. Distance: ~${estimatedKm} km\nEstimated Fare: ₹${estimatedFare.toLocaleString(
-      'en-IN'
-    )}*\nPlease share final confirmation.`
+  const calcWaMsg = [
+    '*Fare Estimate Inquiry*',
+    `*${site.name}*`,
+    '──────────────',
+    `*Route:* Lucknow to ${selectedDest.label}`,
+    `*Trip Type:* ${selectedDest.isLocal ? 'Local / Flat' : roundTrip ? 'Round Trip' : 'One Way'}`,
+    `*Vehicle:* ${selectedVeh.title}`,
+    `*Approx. Distance:* ~${estimatedKm} km`,
+    `*Estimated Fare:* ₹${estimatedFare.toLocaleString('en-IN')}*`,
+    '──────────────',
+    'Please share final confirmation.',
+  ].join('\n')
 
   if (hidden) {
     return (
@@ -322,7 +330,7 @@ export default function Mascot() {
     if (sc.cta === 'Route Tips' || sc.cta === 'Quick Routes') return openGuide('routes')
     if (sc.cta === 'Chat Now') {
       window.open(
-        wa('Namaste, mujhe SKTOUR&TRAVEL se cab book karni hai. (Source: Yatra Guide)'),
+        wa('Namaste *SK TOUR & TRAVEL*,\nI want to book a cab in Lucknow. Please share details.'),
         '_blank',
         'noopener,noreferrer'
       )
@@ -588,7 +596,7 @@ export default function Mascot() {
                         Details
                       </button>
                       <a
-                        href={wa(`Namaste, mujhe ${p.title} book karna hai. (Source: Yatra Guide)`)}
+                        href={wa(`Namaste *SK TOUR & TRAVEL*,\nI want to book *${p.title}*.\nPlease share availability & fare.`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="rounded-md bg-gold px-2.5 py-1 text-[11px] font-bold text-navy"
@@ -611,7 +619,7 @@ export default function Mascot() {
               Call 24/7
             </a>
             <a
-              href={wa('Namaste, mujhe Lucknow se cab chahiye. (Source: Yatra Guide)')}
+              href={wa('Namaste *SK TOUR & TRAVEL*,\nI need a cab from Lucknow. Please share details.')}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-lg bg-green-700 py-2 text-center text-xs font-bold text-white transition hover:bg-green-800"

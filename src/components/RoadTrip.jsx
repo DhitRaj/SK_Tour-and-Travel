@@ -174,7 +174,7 @@ function StopCard({ i, pkg }) {
         <div className="flex flex-wrap gap-2">
           <a
             className="btn-cta px-4 py-2 font-hero text-base font-bold uppercase shadow-md sm:px-5 sm:text-lg"
-            href={wa(`Namaste, mujhe ${pkg.title} (${stop.bestRoute}) book karna hai. (Source: 2D RoadTrip)`)}
+            href={wa(`Namaste *SK TOUR & TRAVEL*,\nI want to book *${pkg.title}*\n${stop.bestRoute}\nPlease share availability & fare.`)}
             target="_blank"
             rel="noopener noreferrer"
           >

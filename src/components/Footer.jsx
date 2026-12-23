@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { fleet, packages, site, wa } from '../data/site'
+import { fleet, mailto, packages, site, wa } from '../data/site'
 import { normalizeIndianPhone } from '../lib/validation'
 import SelectDropdown from './SelectDropdown'
 
@@ -50,19 +50,22 @@ export function Contact() {
     }
 
     setSaving(false)
-    const msg = [
-      `Ref: ${id} (Source: Callback Form)`,
-      `Callback Request`,
-      `Name: ${safeName}`,
-      `Phone: ${validPhone}`,
-      `Service: ${data.Service}`,
-      safeDetails && `Details: ${safeDetails}`,
-    ]
-      .filter(Boolean)
-      .join('\n')
+    const waLines = [
+      '*Callback Request*',
+      `*SK TOUR & TRAVEL* · Ref: ${id}`,
+      '──────────────',
+      `*Name:* ${safeName}`,
+      `*Mobile:* ${validPhone}`,
+      `*Service:* ${data.Service}`,
+      safeDetails && `*Details:* ${safeDetails}`,
+      '──────────────',
+      'Please call back with availability & quote.',
+    ].filter(Boolean)
 
-    const waUrl = wa(msg)
-    setDone({ id, name: safeName, waUrl })
+    const mailLines = waLines.map((l) => l.replace(/\*/g, ''))
+    const waUrl = wa(waLines.join('\n'))
+    const mailUrl = mailto(`Callback Request ${id} — ${data.Service}`, mailLines.join('\n'))
+    setDone({ id, name: safeName, waUrl, mailUrl })
     window.open(waUrl, '_blank', 'noopener,noreferrer')
     e.target.reset()
     setService(SERVICE_OPTIONS[0])
@@ -123,14 +126,22 @@ export function Contact() {
                 <b>Saved!</b> Thank you {done.name}
                 {done.id ? ` (Ref: ${done.id})` : ''}. Our team will call you soon.
               </p>
-              <a
-                href={done.waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-block font-bold text-green-800 underline"
-              >
-                Also send on WhatsApp →
-              </a>
+              <div className="mt-2 flex flex-wrap gap-4">
+                <a
+                  href={done.waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-bold text-green-800 underline"
+                >
+                  Send on WhatsApp →
+                </a>
+                <a
+                  href={done.mailUrl}
+                  className="inline-block font-bold text-navy underline"
+                >
+                  Send via Email →
+                </a>
+              </div>
             </div>
           )}
           <div className="grid gap-4 sm:grid-cols-2">
@@ -248,7 +259,14 @@ export function Footer() {
                 </a>
               </li>
             )}
-            <li className="break-all">{site.email}</li>
+            <li className="break-all">
+              <a
+                href={mailto('Cab Booking Inquiry — SK TOUR & TRAVEL', 'Namaste SK TOUR & TRAVEL,\n\nI want to inquire about cab booking.\n')}
+                className="hover:text-white hover:underline"
+              >
+                {site.email}
+              </a>
+            </li>
           </ul>
           <div className="mt-4 flex gap-2">
             {[

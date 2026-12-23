@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { DEST_OPTIONS, fleet, wa } from '../data/site'
+import { DEST_OPTIONS, fleet, formatDateIN, mailto, wa } from '../data/site'
 import { normalizeIndianPhone } from '../lib/validation'
 import SelectDropdown from './SelectDropdown'
 
@@ -181,21 +181,33 @@ export default function Hero() {
 
     setSaving(false)
 
-    const lines = [
-      `Booking Ref: ${bookingId} (Source: Hero Form)`,
-      `Cab request: ${payload.tripType}`,
-      `Name: ${payload.name}`,
-      `Mobile: ${payload.phone}`,
-      `From: ${payload.from}`,
-      !isLocal && `To: ${payload.to || '-'}`,
-      isLocal && `Package: ${payload.pkg}`,
-      tab === 1 && `Return: ${payload.ret || '-'}`,
-      `Date: ${payload.date}`,
-      `Time: ${payload.time}`,
+    const prettyDate = formatDateIN(payload.date)
+    const prettyRet = payload.ret ? formatDateIN(payload.ret) : ''
+    const waLines = [
+      '*New Cab Booking Request*',
+      `*SK TOUR & TRAVEL* · Ref: ${bookingId}`,
+      '──────────────',
+      `*Trip Type:* ${payload.tripType}`,
+      `*Name:* ${payload.name}`,
+      `*Mobile:* ${payload.phone}`,
+      `*From:* ${payload.from}`,
+      !isLocal && `*To:* ${payload.to || '-'}`,
+      isLocal && `*Package:* ${payload.pkg}`,
+      tab === 1 && `*Return Date:* ${prettyRet || '-'}`,
+      `*Pickup Date:* ${prettyDate}`,
+      `*Pickup Time:* ${payload.time}`,
+      farePreview && `*Est. Sedan Fare:* ${farePreview.price}`,
+      '──────────────',
+      'Please confirm availability & final fare.',
     ].filter(Boolean)
 
-    const waUrl = wa(lines.join('\n'))
-    setSaved({ ...payload, id: bookingId, waUrl })
+    const mailLines = waLines.map((l) => l.replace(/\*/g, ''))
+    const waUrl = wa(waLines.join('\n'))
+    const mailUrl = mailto(
+      `Cab Booking ${bookingId} — ${payload.tripType} (${payload.from}${payload.to ? ` to ${payload.to}` : ''})`,
+      mailLines.join('\n')
+    )
+    setSaved({ ...payload, date: prettyDate, ret: prettyRet, id: bookingId, waUrl, mailUrl })
     window.open(waUrl, '_blank', 'noopener,noreferrer')
   }
 
@@ -424,7 +436,13 @@ export default function Hero() {
                       rel="noopener noreferrer"
                       className="btn-wa px-6 font-hero text-sm font-bold uppercase tracking-wider"
                     >
-                      Send Booking on WhatsApp
+                      Send on WhatsApp
+                    </a>
+                    <a
+                      href={saved.mailUrl}
+                      className="btn rounded-lg border border-navy/25 bg-white px-5 text-sm font-semibold text-navy hover:bg-paper"
+                    >
+                      Send via Email
                     </a>
                     <button
                       type="button"

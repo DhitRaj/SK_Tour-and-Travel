@@ -160,7 +160,7 @@ export function Fleet() {
                   </div>
                   <a
                     className="btn-cta mt-4 font-hero text-base font-bold uppercase tracking-wide sm:text-lg"
-                    href={wa(`Hi, I want to book ${f.title} in Lucknow (Source: Fleet Card)`)}
+                    href={wa(`Namaste *SK TOUR & TRAVEL*,\nI want to book *${f.title}* in Lucknow.\nPlease share availability & final fare.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -244,7 +244,7 @@ export function Packages() {
                   </p>
                   <a
                     className="btn-cta px-5 font-hero text-lg font-bold uppercase"
-                    href={wa(`Hi, I want to book ${p.title} (Source: Tour Card)`)}
+                    href={wa(`Namaste *SK TOUR & TRAVEL*,\nI want to book the *${p.title}* tour package.\nPlease share details & final fare.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
