@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { DEST_OPTIONS, fleet, packages, site, wa } from '../data/site'
+import { DEST_OPTIONS, MIN_OUTSTATION_KM, estimateFare, fleet, packages, site, wa } from '../data/site'
 import SelectDropdown from './SelectDropdown'
 
 const POSES = {
@@ -272,26 +272,12 @@ export default function Mascot() {
 
   const selectedDest = DEST_OPTIONS.find((d) => d.id === destId) || DEST_OPTIONS[0]
   const selectedVeh = VEH_OPTIONS.find((v) => v.title === vehTitle) || VEH_OPTIONS[0]
-  const estimatedKm = selectedDest.isLocal
-    ? selectedDest.km
-    : roundTrip
-      ? selectedDest.km * 2
-      : selectedDest.km
-
-  const estimatedFare = useMemo(() => {
-    if (selectedDest.id === 'airport') {
-      if (selectedVeh.perKm <= 12) return 799
-      if (selectedVeh.perKm <= 14) return 1200
-      return Math.round(799 + (selectedVeh.perKm - 12) * 80)
-    }
-    if (selectedDest.id === 'lucknow') {
-      if (selectedVeh.perKm <= 12) return 1800
-      if (selectedVeh.perKm <= 14) return 2500
-      if (selectedVeh.perKm <= 18) return 3400
-      return 5500
-    }
-    return Math.round((estimatedKm * selectedVeh.perKm) / 50) * 50
-  }, [selectedDest, selectedVeh, estimatedKm])
+  const fareCalc = useMemo(
+    () => estimateFare({ dest: selectedDest, perKm: selectedVeh.perKm, roundTrip }),
+    [selectedDest, selectedVeh, roundTrip]
+  )
+  const estimatedKm = fareCalc.billableKm
+  const estimatedFare = fareCalc.fare
 
   const calcWaMsg = [
     '*Fare Estimate Inquiry*',
@@ -300,7 +286,7 @@ export default function Mascot() {
     `*Route:* Lucknow to ${selectedDest.label}`,
     `*Trip Type:* ${selectedDest.isLocal ? 'Local / Flat' : roundTrip ? 'Round Trip' : 'One Way'}`,
     `*Vehicle:* ${selectedVeh.title}`,
-    `*Approx. Distance:* ~${estimatedKm} km`,
+    `*Billable Distance:* ${fareCalc.minApplied ? `${estimatedKm} km (min ${MIN_OUTSTATION_KM} km/day)` : `~${estimatedKm} km`}`,
     `*Estimated Fare:* ₹${estimatedFare.toLocaleString('en-IN')}*`,
     '──────────────',
     'Please share final confirmation.',
@@ -538,8 +524,12 @@ export default function Mascot() {
 
                 <div className="rounded-xl border border-dashed border-gold/70 bg-paper p-3">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-600">Est. Distance</span>
-                    <span className="font-bold text-ink">~{estimatedKm} km</span>
+                    <span className="text-xs font-semibold text-slate-600">
+                      {fareCalc.minApplied ? 'Min Billable Distance' : 'Est. Distance'}
+                    </span>
+                    <span className="font-bold text-ink">
+                      {fareCalc.minApplied ? `${estimatedKm} km (min/day)` : `~${estimatedKm} km`}
+                    </span>
                   </div>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
                     <span className="text-xs font-semibold text-slate-600">Estimated Fare</span>

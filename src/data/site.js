@@ -86,12 +86,40 @@ export const DEST_OPTIONS = [
 ]
 
 // Official billing terms from SK Tour and Travels duty slip
+export const MIN_OUTSTATION_KM = 250
+
 export const billingTerms = [
   'Time & distance are calculated from our LDA Colony, Kanpur Road garage.',
-  'Outstation trips have a minimum billing of 250 km per day.',
+  `Outstation trips have a minimum billing of ${MIN_OUTSTATION_KM} km per day.`,
   'Night allowance applies after 10:00 PM.',
   'After 6 hours / 60 km local duty, full-day rate is charged.',
 ]
+
+/**
+ * Single source of truth for fare estimation across Hero, Mascot Fare Calc & Packages.
+ * Enforces official SK Tour and Travels duty-slip minimum (250 km/day outstation).
+ */
+export function estimateFare({ dest, perKm = 12, roundTrip = true, days = 1 }) {
+  if (!dest) return null
+
+  if (dest.id === 'airport') {
+    const fare = perKm <= 12 ? 799 : perKm <= 14 ? 1200 : perKm <= 18 ? 1600 : Math.round((799 + (perKm - 12) * 80) / 50) * 50
+    return { actualKm: dest.km, billableKm: dest.km, minApplied: false, fare }
+  }
+
+  if (dest.id === 'lucknow') {
+    const fare = perKm <= 12 ? 1800 : perKm <= 14 ? 2500 : perKm <= 18 ? 3400 : 5500
+    return { actualKm: dest.km, billableKm: dest.km, minApplied: false, fare }
+  }
+
+  const actualKm = roundTrip ? dest.km * 2 : dest.km
+  const minKm = MIN_OUTSTATION_KM * Math.max(1, days)
+  const billableKm = Math.max(actualKm, minKm)
+  const minApplied = billableKm > actualKm
+  const fare = Math.round((billableKm * perKm) / 50) * 50
+
+  return { actualKm, billableKm, minApplied, fare }
+}
 
 export const wa = (msg) =>
   `https://wa.me/${site.wa}?text=${encodeURIComponent(String(msg || '').trim().slice(0, 750))}`
@@ -173,7 +201,7 @@ export const fleet = [
     rates: [
       ['Outstation', '₹18 / km'],
       ['Local', '₹3,400'],
-      ['Special', 'Ayodhya Same Day Return: Special ₹4,499*'],
+      ['Special', 'Ayodhya Same Day Return (270 km): ₹4,850*'],
     ],
   },
   {
@@ -211,7 +239,7 @@ export const fleet = [
     rates: [
       ['Outstation', 'From ₹26 / km'],
       ['Local', 'Local Tour Package: ₹5,500 / Day'],
-      ['Yatra', 'Ayodhya Group Yatra: Starting ₹7,500*'],
+      ['Yatra', 'Ayodhya Group Yatra (270 km RT): Starting ₹7,000*'],
     ],
   },
   {
@@ -245,8 +273,8 @@ export const packages = [
     kmOneWay: 135,
     tip: 'Start by 6:00 AM to beat midday queues and enjoy evening Saryu Aarti.',
     img: 'ayodhya',
-    price: '₹2,899',
-    unit: 'per cab',
+    price: '₹3,250',
+    unit: 'per sedan (270 km RT)*',
     perks: [
       'Tolls & Parking Included',
       'Chauffeurs familiar with VIP entry points',
@@ -263,8 +291,8 @@ export const packages = [
     kmOneWay: 312,
     tip: 'Reach Dashashwamedh Ghat by 5:15 PM for the best view of Ganga Aarti.',
     img: 'varanasi',
-    price: '₹5,499',
-    unit: 'per cab',
+    price: '₹7,500',
+    unit: 'per sedan (624 km RT)*',
     perks: [
       'Fast travel via Purvanchal Expressway',
       'Morning Subah-e-Banaras Boat guidance',
@@ -281,8 +309,8 @@ export const packages = [
     kmOneWay: 80,
     tip: 'Pair Bara Imambara & Rumi Darwaza with evening food walk in Chowk.',
     img: 'lucknow',
-    price: '₹2,199',
-    unit: 'per sedan',
+    price: '₹1,800',
+    unit: 'per sedan (8 hr / 80 km)*',
     perks: [
       'Drivers know old Lucknow city shortcuts',
       'Chilled AC for comfort in city traffic',
@@ -299,8 +327,8 @@ export const packages = [
     kmOneWay: 95,
     tip: 'Very comfortable route for senior citizens with easy roadside halts.',
     img: 'naimisharanya',
-    price: '₹3,199',
-    unit: 'per cab',
+    price: '₹3,000',
+    unit: 'per sedan (min 250 km)*',
     perks: [
       'Smooth highway ride',
       'Courteous, humble religious drivers',
@@ -317,8 +345,8 @@ export const packages = [
     kmOneWay: 205,
     tip: 'Leave early morning via NH30 for a peaceful sunrise Sangam snan.',
     img: 'prayagraj',
-    price: '₹3,799',
-    unit: 'per cab',
+    price: '₹4,900',
+    unit: 'per sedan (410 km RT)*',
     perks: [
       'Fast NH30 highway commute',
       'Direct drop at Sangam boat ghat',
@@ -335,8 +363,8 @@ export const packages = [
     kmOneWay: 480,
     tip: 'Best value for families covering all 3 sacred cities in one smooth trip.',
     img: 'up',
-    price: '₹12,999',
-    unit: 'all inclusive car',
+    price: '₹12,000',
+    unit: 'per sedan (4d × 250 km min)*',
     perks: [
       'Dedicated chauffeur 4 Days',
       'Flexible stops & rest breaks',

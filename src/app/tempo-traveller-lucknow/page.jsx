@@ -28,7 +28,7 @@ export default function TempoTravellerLucknowPage() {
       fares={[
         ['Force Tempo Traveller (12/17/26)', '12–26 Seats', 'From ₹26/km'],
         ['Local Lucknow Tempo Package', '12–26 Seats', '₹5,500 / Day*'],
-        ['Ayodhya Group Yatra Tempo', '12–26 Seats', 'Starting ₹7,500*'],
+        ['Ayodhya Group Yatra Tempo', '12–26 Seats', 'Starting ₹7,000* (270 km RT)'],
         ['Force Urbania VIP Van', '10–17 Seats', 'From ₹32/km'],
         ['AC Luxury Tourist Bus', '35–52 Seats', 'Custom Quote'],
       ]}

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { DEST_OPTIONS, fleet, formatDateIN, mailto, wa } from '../data/site'
+import { DEST_OPTIONS, MIN_OUTSTATION_KM, estimateFare, fleet, formatDateIN, mailto, wa } from '../data/site'
 import { normalizeIndianPhone } from '../lib/validation'
 import SelectDropdown from './SelectDropdown'
 
@@ -111,7 +111,7 @@ export default function Hero() {
   const isAirport = tab === 3
   const isLocal = tab === 2
 
-  // Quick live fare preview inside Hero Booking Card (zero extra UI clutter)
+  // Quick live fare preview inside Hero Booking Card (uses central estimateFare + 250 km/day minimum)
   const farePreview = useMemo(() => {
     const baseRate = fleet[0].perKm || 12 // Sedan base rate ₹12/km
     if (isAirport) return { label: 'Flat Airport Sedan', price: '₹799*' }
@@ -125,11 +125,15 @@ export default function Hero() {
       (d) => !d.isLocal && d.keywords.some((kw) => q.includes(kw))
     )
     if (!match) return null
-    const km = tab === 1 ? match.km * 2 : match.km
-    const est = Math.round((km * baseRate) / 50) * 50
+    const isRoundTrip = tab === 1
+    const calc = estimateFare({ dest: match, perKm: baseRate, roundTrip: isRoundTrip })
+    const city = match.label.split(' (')[0]
+    const basis = calc.minApplied
+      ? `Min ${MIN_OUTSTATION_KM} km/day billing`
+      : `${isRoundTrip ? 'Round Trip' : 'One Way'} ~${calc.billableKm} km`
     return {
-      label: `${match.label.split(' (')[0]} (${tab === 1 ? 'Round Trip' : 'One Way'} ~${km} km)`,
-      price: `₹${est.toLocaleString('en-IN')}*`,
+      label: `${city} (${basis})`,
+      price: `₹${calc.fare.toLocaleString('en-IN')}*`,
     }
   }, [isAirport, isLocal, form.pkg, form.to, form.from, tab])
 
