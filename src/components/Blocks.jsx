@@ -1,18 +1,19 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { areas, billingTerms, gallery, reviews, site, wa, why } from '../data/site'
+import { areas, gallery, reviews, site, wa, why } from '../data/site'
 import { SecHead } from './Cards'
 
+// Exact 4x3 = 12 cells on desktop (md:grid-cols-4) & 2x4 on mobile — zero orphan rows!
 const SPANS = [
-  'md:col-span-2 md:row-span-2',
-  '',
-  '',
-  'md:row-span-2',
-  '',
-  'md:col-span-2',
-  '',
-  '',
+  'md:col-span-2 md:row-span-2', // g1 (4 cells)
+  '',                            // g2 (1 cell)
+  '',                            // g3 (1 cell)
+  '',                            // g4 (1 cell)
+  '',                            // g5 (1 cell)
+  '',                            // g6 (1 cell)
+  '',                            // g7 (1 cell)
+  'md:col-span-2',               // g8 — Luxury Bus wide finale (2 cells)
 ]
 
 const FAQS = [
@@ -22,19 +23,19 @@ const FAQS = [
   ],
   [
     'How does Lucknow Airport pickup & waiting work?',
-    'Our chauffeurs reach Amausi Airport (LKO) 15 minutes before pickup time and track flight delays smoothly. Flat airport transfers start from ₹799 for Executive Sedans.',
+    'Our chauffeurs reach Amausi Airport (LKO) 15 minutes before pickup time and track flight delays smoothly. Flat ₹799* (Sedan) covers one-way pickup or drop within Lucknow city (up to 25 km) with 30 min free waiting. Airport parking fee is extra at actuals.',
   ],
   [
     'Is night driving safe & are there extra night charges?',
-    'Yes, all vehicles are GPS-enabled with police-verified chauffeurs. A standard driver night allowance applies only when driving/halting between 10:00 PM and 6:00 AM, confirmed upfront on WhatsApp.',
+    'Yes, all vehicles are GPS-enabled with police-verified chauffeurs. A standard driver night charge of ₹300 per night applies when driving or halting after 10:00 PM (until 6:00 AM), plus toll tax & parking at actuals.',
   ],
   [
     'Can senior citizens comfortably do Ayodhya / Prayagraj same-day?',
     'Absolutely! We plan gentle breaks, drop close to VIP/wheelchair entry gates where permitted, and recommend Ertiga or Innova Crysta for extra legroom and smooth suspension.',
   ],
   [
-    'What are your official duty & minimum km billing terms?',
-    billingTerms.join(' '),
+    'What are your minimum km & garage billing rules?',
+    'Time & distance are calculated from our LDA Colony, Kanpur Road garage. Outstation trips have a minimum billing of 250 km per day, and local duty is charged full-day (8 hrs / 80 km) after 6 hrs / 60 km.',
   ],
   [
     'How do I cancel or reschedule a booking?',

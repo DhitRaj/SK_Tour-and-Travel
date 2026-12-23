@@ -1,7 +1,15 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { fleet, packages, wa } from '../data/site'
+
+const PACKAGE_ROUTES = {
+  ayodhya: '/lucknow-to-ayodhya-cab',
+  varanasi: '/lucknow-to-varanasi-cab',
+  prayagraj: '/lucknow-to-prayagraj-cab',
+  naimisharanya: '/lucknow-to-naimisharanya-cab',
+}
 
 const FLEET_FILTERS = [
   { id: 'all', label: 'All Fleet' },
@@ -90,7 +98,15 @@ export function Fleet() {
           </div>
         </div>
 
-        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`grid gap-7 ${
+            visibleFleet.length === 1
+              ? 'mx-auto max-w-xl grid-cols-1'
+              : visibleFleet.length === 2
+                ? 'md:grid-cols-2'
+                : 'md:grid-cols-2 lg:grid-cols-3'
+          }`}
+        >
           {visibleFleet.map((f) => {
             const vip = f.title === 'Force Urbania'
             const [first, ...rest] = f.rates
@@ -171,8 +187,11 @@ export function Fleet() {
             )
           })}
         </div>
-        <p className="mt-6 text-xs text-slate-600">
-          *Commercial yellow-plate vehicles with all-India permits, insurance and GPS.
+        <p className="mt-6 text-xs leading-relaxed text-slate-600">
+          *Commercial yellow-plate vehicles with GPS. Tolls, parking &amp; ₹300/night (after 10 PM) extra at actuals.{' '}
+          <a href="#faq" className="font-semibold text-brand underline hover:text-gold">
+            View billing terms
+          </a>
         </p>
       </div>
     </section>
@@ -188,41 +207,54 @@ export function Packages() {
           sub="Yatras, heritage walks and weekend drives, picked up from your doorstep."
         />
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {packages.map((p, i) => (
-            <article
-              key={p.title}
-              className={`glass-card flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-18px_rgba(16,28,53,.32)] ${
-                i === 0 ? 'lg:col-span-2' : ''
-              }`}
-            >
-              <div className="relative h-[235px] sm:h-[300px] lg:h-[340px]">
-                <img
-                  src={`/assets/${p.img}.svg`}
-                  alt={p.title}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
-                <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy shadow">
-                  {p.badge}
-                </span>
-                <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-ink">
-                  {p.dur}
-                </span>
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <h3
-                    className={`font-hero font-bold leading-snug ${
-                      i === 0
-                        ? 'text-2xl sm:text-3xl lg:text-4xl'
-                        : 'text-xl sm:text-2xl'
-                    }`}
-                  >
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-white/80">{p.route}</p>
+          {packages.map((p, i) => {
+            const isHero = i === 0
+            const isCircuit = i === packages.length - 1
+            return (
+              <article
+                key={p.title}
+                className={`glass-card flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-18px_rgba(16,28,53,.32)] ${
+                  isHero
+                    ? 'lg:col-span-2'
+                    : isCircuit
+                      ? 'lg:col-span-3 lg:grid lg:grid-cols-5'
+                      : ''
+                }`}
+              >
+                <div
+                  className={`relative ${
+                    isCircuit
+                      ? 'h-[235px] sm:h-[300px] lg:col-span-3 lg:h-full lg:min-h-[320px]'
+                      : 'h-[235px] sm:h-[300px] lg:h-[340px]'
+                  }`}
+                >
+                  <img
+                    src={`/assets/${p.img}.svg`}
+                    alt={p.title}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
+                  <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy shadow">
+                    {p.badge}
+                  </span>
+                  <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-ink">
+                    {p.dur}
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                    <h3
+                      className={`font-hero font-bold leading-snug ${
+                        isHero || isCircuit
+                          ? 'text-2xl sm:text-3xl lg:text-4xl'
+                          : 'text-xl sm:text-2xl'
+                      }`}
+                    >
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-white/80">{p.route}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="flex flex-1 flex-col gap-3 p-5">
+                <div className={`flex flex-1 flex-col gap-3 p-5 ${isCircuit ? 'lg:col-span-2 lg:justify-center lg:p-7' : ''}`}>
                 <p className="text-sm text-slate-600">{p.desc}</p>
                 <ul className="space-y-1 text-sm">
                   {p.perks.map((x) => (
@@ -242,18 +274,29 @@ export function Packages() {
                     Starting from{' '}
                     <b className="font-hero text-3xl text-brand">{p.price}</b> {p.unit}
                   </p>
-                  <a
-                    className="btn-cta px-5 font-hero text-lg font-bold uppercase"
-                    href={wa(`Namaste *SK TOUR & TRAVEL*,\nI want to book the *${p.title}* tour package.\nPlease share details & final fare.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Book Tour
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {PACKAGE_ROUTES[p.img] && (
+                      <Link
+                        href={PACKAGE_ROUTES[p.img]}
+                        className="rounded-lg border border-navy/20 bg-white px-3 py-2 text-xs font-bold text-navy transition hover:border-gold hover:bg-paper"
+                      >
+                        Details →
+                      </Link>
+                    )}
+                    <a
+                      className="btn-cta px-5 font-hero text-lg font-bold uppercase"
+                      href={wa(`Namaste *SK TOUR & TRAVEL*,\nI want to book the *${p.title}* tour package.\nPlease share details & final fare.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Book Tour
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

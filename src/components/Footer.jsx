@@ -73,9 +73,9 @@ export function Contact() {
 
   return (
     <section id="contact" className="section bg-paper">
-      <div className="glass-card container grid overflow-hidden rounded-2xl lg:grid-cols-5">
+      <div className="glass-card container grid rounded-2xl lg:grid-cols-5">
         <div
-          className="p-6 text-white sm:p-8 lg:col-span-2"
+          className="rounded-t-2xl p-6 text-white sm:p-8 lg:col-span-2 lg:rounded-l-2xl lg:rounded-tr-none"
           style={{
             background: 'linear-gradient(160deg, var(--hero-from), var(--hero-to))',
           }}
@@ -231,7 +231,7 @@ export function Footer() {
             onClick={(e) => {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
-              window.history.replaceState(null, '', '#home')
+              if (window.location.hash) window.history.replaceState(null, '', window.location.pathname)
             }}
             className="mb-4 inline-flex items-center"
             aria-label={site.name}
@@ -353,6 +353,12 @@ export function Footer() {
           </a>
           <a href="/lucknow-to-varanasi-cab" className="hover:text-gold hover:underline">
             Lucknow to Varanasi Cab
+          </a>
+          <a href="/lucknow-to-prayagraj-cab" className="hover:text-gold hover:underline">
+            Lucknow to Prayagraj Cab
+          </a>
+          <a href="/lucknow-to-naimisharanya-cab" className="hover:text-gold hover:underline">
+            Lucknow to Naimisharanya Cab
           </a>
           <a href="/lucknow-airport-taxi" className="hover:text-gold hover:underline">
             Lucknow Airport Taxi

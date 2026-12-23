@@ -4,6 +4,13 @@ export const metadata = {
   title: 'Lucknow to Ayodhya Cab | Same Day Ram Mandir Darshan Taxi',
   description:
     'Book Lucknow to Ayodhya cab starting ₹3,500 (290 km round trip + tolls). Spotless Swift Dzire, Ertiga, Innova Crysta & Tempo Traveller via NH-27 for Shri Ram Mandir & Saryu Aarti darshan.',
+  alternates: { canonical: '/lucknow-to-ayodhya-cab' },
+  openGraph: {
+    title: 'Lucknow to Ayodhya Cab | SK TOUR & TRAVEL',
+    description: 'Same-day Ram Mandir darshan cabs from Lucknow via NH-27 starting ₹3,500* + tolls.',
+    url: '/lucknow-to-ayodhya-cab',
+    type: 'website',
+  },
 }
 
 export default function LucknowToAyodhyaPage() {

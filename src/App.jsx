@@ -10,7 +10,31 @@ import { Contact, Footer } from './components/Footer'
 
 const RoadTrip = dynamic(() => import('./components/RoadTrip'), {
   ssr: false,
-  loading: () => <div className="h-[60vh] bg-paper" />,
+  loading: () => (
+    <section
+      aria-busy="true"
+      aria-label="Loading interactive route map"
+      className="relative flex h-[60vh] flex-col items-center justify-between overflow-hidden bg-paper px-4 py-8"
+    >
+      <div className="w-[min(94%,580px)] rounded-2xl border border-line bg-white/80 p-4 shadow-sm">
+        <div className="sk-shimmer h-3 w-full rounded-full" />
+        <div className="mt-3 flex justify-between gap-2">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="sk-shimmer h-3 w-14 rounded-full" />
+          ))}
+        </div>
+      </div>
+      <div className="w-[min(92%,520px)] space-y-3 rounded-2xl border border-line bg-white/85 p-5 shadow-md">
+        <div className="flex justify-between">
+          <div className="sk-shimmer h-4 w-28 rounded-full" />
+          <div className="sk-shimmer h-4 w-20 rounded-full" />
+        </div>
+        <div className="sk-shimmer h-6 w-3/4 rounded-md" />
+        <div className="sk-shimmer h-3.5 w-2/3 rounded-full" />
+      </div>
+      <div className="sk-shimmer h-10 w-full max-w-4xl rounded-full opacity-60" />
+    </section>
+  ),
 })
 
 const Mascot = dynamic(() => import('./components/Mascot'), {
@@ -55,8 +79,11 @@ export default function App() {
 
     if (id === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' })
-      if (window.location.hash !== '#home') {
-        window.history.replaceState(null, '', '#home')
+      if (window.location.hash || window.location.search.includes('section=')) {
+        const url = new URL(window.location.href)
+        url.searchParams.delete('section')
+        url.hash = ''
+        window.history.replaceState(null, '', `${url.pathname}${url.search}`)
       }
       return
     }
@@ -67,10 +94,30 @@ export default function App() {
       const offset = (headerEl ? headerEl.getBoundingClientRect().height : 74) + 12
       const top = el.getBoundingClientRect().top + window.scrollY - offset
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
-      if (window.location.hash !== hash) {
-        window.history.replaceState(null, '', hash)
+      if (window.location.hash || window.location.search.includes('section=')) {
+        const url = new URL(window.location.href)
+        url.searchParams.delete('section')
+        url.hash = ''
+        window.history.replaceState(null, '', `${url.pathname}${url.search}`)
       }
     }
+  }, [])
+
+  // Support shareable query-param links like /?section=fleet on initial load
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const section = params.get('section')
+    if (!section) return
+    const timer = setTimeout(() => {
+      const el = document.getElementById(section)
+      if (!el) return
+      const headerEl = document.querySelector('header')
+      const offset = (headerEl ? headerEl.getBoundingClientRect().height : 74) + 12
+      const top = el.getBoundingClientRect().top + window.scrollY - offset
+      setAct(section)
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+    }, 150)
+    return () => clearTimeout(timer)
   }, [])
 
   useEffect(() => {
@@ -177,7 +224,33 @@ export default function App() {
             style={{ transform: 'scaleX(0)' }}
           />
         </div>
-        <div className="relative mx-auto flex h-[74px] max-w-[1380px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="container relative flex h-[74px] items-center justify-between gap-2 lg:gap-4">
+          {/* Mobile & Tablet Left Quick Actions: Call + WhatsApp */}
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <a
+              href={`tel:${site.phone}`}
+              aria-label={`Call ${site.name}`}
+              title={`Call ${site.phone}`}
+              className="grid h-9 w-9 place-items-center rounded-md border border-white/25 bg-white/10 text-white transition hover:bg-gold hover:text-navy"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.22 2.21z" />
+              </svg>
+            </a>
+            <a
+              href={wa('Namaste *SK TOUR & TRAVEL*,\nI want to inquire about cab booking.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              title="Chat on WhatsApp"
+              className="grid h-9 w-9 place-items-center rounded-md bg-[#15803d] text-white transition hover:bg-[#166534]"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .4l-.3.4c-.1.2-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.7-.9c.2-.2.3-.2.6-.1l1.7.8c.2.1.4.2.5.3.1.2.1.7-.1 1.2z" />
+              </svg>
+            </a>
+          </div>
+
           <a
             href="#home"
             onClick={(e) => scrollToSection(e, '#home')}
@@ -187,11 +260,11 @@ export default function App() {
             <img
               src="/brand/logo-transparent.png"
               alt={`${site.name} — ${site.tagline}`}
-              className="h-14 w-auto object-contain sm:h-[58px] lg:h-[54px]"
+              className="h-12 w-auto object-contain sm:h-14 lg:h-[54px]"
             />
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-5 text-[13px] font-medium lg:flex xl:gap-6">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-4 text-[13px] font-medium lg:flex xl:gap-6">
             {nav.map(([l, h]) => {
               const active = act === h.slice(1)
               return (
@@ -248,9 +321,50 @@ export default function App() {
 
       {menu && (
         <div
-          className="fixed inset-x-0 bottom-0 top-[74px] z-50 overflow-y-auto border-t border-white/10 bg-[#102a44] pb-20 text-white shadow-2xl lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile menu"
+          className="fixed inset-0 z-50 flex flex-col bg-[#102a44] text-white lg:hidden"
         >
-          <nav aria-label="Mobile navigation" className="container divide-y divide-white/10 py-1.5">
+          {/* Drawer Header locked at very top with centered larger logo + close × */}
+          <div
+            className="relative flex h-[74px] shrink-0 items-center justify-end border-b border-gold/30 px-4 sm:px-6"
+            style={{ background: 'linear-gradient(90deg, #102a44 0%, #173b5e 52%, #1d4b75 100%)' }}
+          >
+            <a
+              href="#home"
+              onClick={(e) => scrollToSection(e, '#home')}
+              className="absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center py-1"
+              aria-label={site.name}
+            >
+              <img
+                src="/brand/logo-transparent.png"
+                alt={`${site.name} — ${site.tagline}`}
+                className="h-14 w-auto object-contain sm:h-[58px]"
+              />
+            </a>
+            <button
+              type="button"
+              onClick={() => setMenu(false)}
+              aria-label="Close menu"
+              className="grid h-10 w-10 place-items-center rounded-md border border-white/25 text-white transition hover:bg-white/10"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Scrollable Nav Links */}
+          <nav aria-label="Mobile navigation" className="container flex-1 divide-y divide-white/10 overflow-y-auto py-1.5">
             {nav.map(([l, h]) => {
               const active = act === h.slice(1)
               return (
@@ -271,7 +385,19 @@ export default function App() {
               )
             })}
           </nav>
-          <div className="container space-y-2 border-t border-white/10 pb-5 pt-3.5">
+
+          {/* Bottom CTA Buttons */}
+          <div className="container shrink-0 space-y-2 border-t border-white/10 pb-6 pt-3.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMenu(false)
+                setShowOffer(true)
+              }}
+              className="w-full rounded-lg border border-gold/50 bg-gold/15 py-2 text-xs font-bold uppercase tracking-wider text-gold transition hover:bg-gold/25"
+            >
+              ★ Flat 10% OFF Outstation Offer
+            </button>
             <a
               href="#booking"
               onClick={(e) => scrollToSection(e, '#booking')}
@@ -311,7 +437,9 @@ export default function App() {
         <Contact />
       </main>
 
-      <Footer />
+      <div className="bg-[#102a44] pb-14 sm:pb-0">
+        <Footer />
+      </div>
       <Mascot />
 
       {/* Mobile Sticky Bottom Conversion Bar (Call | WhatsApp | Guide) */}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="sk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4b75" />
+      <stop offset="100%" stop-color="#102a44" />
+    </linearGradient>
+    <linearGradient id="sk-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d896" />
+      <stop offset="100%" stop-color="#c39a48" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#sk-bg)" stroke="url(#sk-gold)" stroke-width="3" />
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    font-family="Montserrat, Arial, sans-serif"
+    font-size="28"
+    font-weight="800"
+    letter-spacing="-1"
+  >
+    <tspan fill="url(#sk-gold)">S</tspan><tspan fill="#FFFFFF">K</tspan>
+  </text>
+  <path d="M14 48 Q32 42 50 48" fill="none" stroke="url(#sk-gold)" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+</svg>

@@ -98,7 +98,23 @@ export default function Hero() {
   useEffect(() => {
     const t = today()
     setMinDate(t)
-    setForm((prev) => (prev.date ? prev : { ...prev, date: t }))
+
+    // Support shareable booking prefill query params: ?trip=round&from=Lucknow&to=Ayodhya
+    const params = new URLSearchParams(window.location.search)
+    const tripParam = (params.get('trip') || '').toLowerCase()
+    const fromParam = (params.get('from') || '').trim().slice(0, 100)
+    const toParam = (params.get('to') || '').trim().slice(0, 100)
+    if (tripParam === 'round') setTab(1)
+    else if (tripParam === 'local') setTab(2)
+    else if (tripParam === 'airport') setTab(3)
+    else if (tripParam === 'oneway') setTab(0)
+
+    setForm((prev) => ({
+      ...prev,
+      date: prev.date || t,
+      from: fromParam || prev.from,
+      to: toParam || prev.to,
+    }))
 
     const onGuideState = (e) => setGuideOpen(Boolean(e?.detail))
     window.addEventListener('sk-guide-state', onGuideState)
@@ -200,7 +216,7 @@ export default function Hero() {
       tab === 1 && `*Return Date:* ${prettyRet || '-'}`,
       `*Pickup Date:* ${prettyDate}`,
       `*Pickup Time:* ${payload.time}`,
-      farePreview && `*Est. Sedan Fare:* ${farePreview.price} (+ toll/parking actuals)`,
+      farePreview && `*Est. Sedan Fare:* ${farePreview.price} (+ tolls & ₹300/night after 10 PM if applicable)`,
       '──────────────',
       'Please confirm availability & final fare.',
     ].filter(Boolean)
@@ -218,7 +234,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-ivory text-navy"
+      className="relative overflow-x-clip bg-ivory text-navy"
     >
       {/* Mobile / Tablet (< lg): Clean airy Sky-Blue to Warm Ivory background (zero image clutter, blazing fast) */}
       <div
@@ -235,6 +251,7 @@ export default function Hero() {
         <img
           src="/brand/hero-lucknow-scene.webp"
           alt=""
+          fetchPriority="high"
           className="h-full w-full object-cover object-[72%_44%] brightness-[1.08] contrast-[1.03] saturate-[1.08]"
         />
         {/* Light airy sky-blue tint on far left only — keeps airplane, Rumi Darwaza & sedan vivid! */}

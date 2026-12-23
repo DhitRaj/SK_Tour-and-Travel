@@ -1,7 +1,24 @@
-node_modules
-.next
-.vercel
+# Dependencies
+node_modules/
+
+# Next.js build & output
+.next/
+out/
+.vercel/
+coverage/
+
+# Environment variables & secrets (keep .env.example tracked)
 .env
-.env.local
-.DS_Store
+.env.*
+!.env.example
+
+# Internal docs (keep local only, do not push to GitHub)
+docs/
+
+# Logs & OS / Editor files
 *.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -4,6 +4,8 @@ import { billingTerms, mailto, site, wa } from '../data/site'
 const RELATED_LINKS = [
   ['Lucknow to Ayodhya Cab', '/lucknow-to-ayodhya-cab'],
   ['Lucknow to Varanasi Cab', '/lucknow-to-varanasi-cab'],
+  ['Lucknow to Prayagraj Cab', '/lucknow-to-prayagraj-cab'],
+  ['Lucknow to Naimisharanya Cab', '/lucknow-to-naimisharanya-cab'],
   ['Lucknow Airport Taxi', '/lucknow-airport-taxi'],
   ['Tempo Traveller Lucknow', '/tempo-traveller-lucknow'],
 ]
@@ -21,8 +23,45 @@ export default function ServiceLandingPage({
   waMessage,
   currentPath,
 }) {
+  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sktourandtravel.in'
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: title, item: `${SITE_URL}${currentPath || ''}` },
+    ],
+  }
+
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map(([q, a]) => ({
+            '@type': 'Question',
+            name: q,
+            acceptedAnswer: { '@type': 'Answer', text: a },
+          })),
+        }
+      : null
+
   return (
     <div className="min-h-screen bg-ivory text-graphite">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       {/* Brand Header */}
       <header
         className="sticky top-0 z-40 border-b border-gold/30 text-white shadow-md"
@@ -56,6 +95,11 @@ export default function ServiceLandingPage({
       {/* Hero Band */}
       <section className="bg-navy py-12 text-white sm:py-16">
         <div className="container">
+          <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 text-xs text-white/70">
+            <Link href="/" className="hover:text-gold hover:underline">Home</Link>
+            <span aria-hidden="true">›</span>
+            <span className="truncate text-white/95">{badge}</span>
+          </nav>
           <span className="inline-block rounded-full bg-gold px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-navy">
             {badge}
           </span>

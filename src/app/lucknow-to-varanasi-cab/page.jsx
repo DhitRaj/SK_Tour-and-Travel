@@ -4,6 +4,13 @@ export const metadata = {
   title: 'Lucknow to Varanasi Cab | Kashi Vishwanath & Ganga Aarti Taxi',
   description:
     'Book Lucknow to Varanasi cab via Purvanchal Expressway starting ₹7,700 (640 km round trip + tolls). Clean AC sedans, Innova Crysta, Urbania & Tempo Traveller for Kashi darshan & Sarnath.',
+  alternates: { canonical: '/lucknow-to-varanasi-cab' },
+  openGraph: {
+    title: 'Lucknow to Varanasi Cab | SK TOUR & TRAVEL',
+    description: 'Fast Purvanchal Expressway cabs from Lucknow to Kashi starting ₹7,700* + tolls.',
+    url: '/lucknow-to-varanasi-cab',
+    type: 'website',
+  },
 }
 
 export default function LucknowToVaranasiPage() {

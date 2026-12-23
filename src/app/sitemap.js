@@ -5,6 +5,8 @@ export default function sitemap() {
     '',
     '/lucknow-to-ayodhya-cab',
     '/lucknow-to-varanasi-cab',
+    '/lucknow-to-prayagraj-cab',
+    '/lucknow-to-naimisharanya-cab',
     '/lucknow-airport-taxi',
     '/tempo-traveller-lucknow',
   ]

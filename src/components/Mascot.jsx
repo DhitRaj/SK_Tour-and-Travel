@@ -287,7 +287,7 @@ export default function Mascot() {
     `*Trip Type:* ${selectedDest.isLocal ? 'Local / Flat' : roundTrip ? 'Round Trip' : 'One Way'}`,
     `*Vehicle:* ${selectedVeh.title}`,
     `*Billable Distance:* ${fareCalc.minApplied ? `${estimatedKm} km (min ${MIN_OUTSTATION_KM} km/day)` : `~${estimatedKm} km`}`,
-    `*Estimated Fare:* ₹${estimatedFare.toLocaleString('en-IN')}* (+ toll/parking actuals)`,
+    `*Estimated Fare:* ₹${estimatedFare.toLocaleString('en-IN')}* (+ tolls & ₹300/night after 10 PM if applicable)`,
     '──────────────',
     'Please share final confirmation.',
   ].join('\n')
@@ -350,7 +350,7 @@ export default function Mascot() {
           {/* Header */}
           <div
             className="flex items-center justify-between border-b border-gold/25 px-4 py-2.5 text-white"
-            style={{ background: 'linear-gradient(180deg, #021432 0%, #010e26 100%)' }}
+            style={{ background: 'linear-gradient(180deg, #173b5e 0%, #102a44 100%)' }}
           >
             <div className="flex items-center gap-3">
               <img
@@ -551,7 +551,7 @@ export default function Mascot() {
                   Confirm Quote on WhatsApp
                 </a>
                 <p className="text-center text-[10px] text-slate-500">
-                  *Includes local distance buffer. Toll tax, state tax &amp; parking extra at actuals.
+                  *Includes local distance buffer. Toll tax, state tax &amp; parking extra at actuals; night charge ₹300/night after 10:00 PM.
                 </p>
               </div>
             )}

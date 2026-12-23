@@ -4,6 +4,13 @@ export const metadata = {
   title: 'Tempo Traveller & Force Urbania in Lucknow | 12–26 Seater Hire',
   description:
     'Rent 12, 17 & 26 seater AC Tempo Traveller and VIP Force Urbania in Lucknow for Ayodhya Yatra, Varanasi trips, weddings & corporate group travel.',
+  alternates: { canonical: '/tempo-traveller-lucknow' },
+  openGraph: {
+    title: 'Tempo Traveller & Force Urbania in Lucknow | SK TOUR & TRAVEL',
+    description: 'Hire 12–26 seater Tempo Traveller & VIP Force Urbania from ₹26/km in Lucknow.',
+    url: '/tempo-traveller-lucknow',
+    type: 'website',
+  },
 }
 
 export default function TempoTravellerLucknowPage() {

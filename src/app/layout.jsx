@@ -9,9 +9,27 @@ export const metadata = {
   title: 'SK TOUR & TRAVEL | Explore More. Travel Better.',
   description:
     'SK TOUR & TRAVEL — Premium cab service, airport transfers & pilgrimage tours from Lucknow. Swift Dzire, Ertiga, Innova Crysta, Force Urbania, Tempo Traveller & luxury buses.',
+  keywords: [
+    'SK Tour and Travel Lucknow',
+    'Lucknow cab service',
+    'Lucknow to Ayodhya cab',
+    'Lucknow to Varanasi cab',
+    'Lucknow airport taxi',
+    'Tempo Traveller in Lucknow',
+    'Force Urbania rental Lucknow',
+    'Innova Crysta on rent Lucknow',
+  ],
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   manifest: '/manifest.json',
   icons: {
     icon: [
+      { url: '/brand/favicon.svg', type: 'image/svg+xml' },
       { url: '/brand/favicon.png', sizes: '64x64', type: 'image/png' },
       { url: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
@@ -98,7 +116,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="bg-ivory pb-14 font-body text-graphite antialiased sm:pb-0">
+      <body className="bg-ivory font-body text-graphite antialiased">
         {children}
         <Analytics />
       </body>

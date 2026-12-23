@@ -783,7 +783,7 @@ export default function RoadTrip() {
 
         {/* Live Speed, Circuit Distance & Time-of-Day HUD */}
         <div
-          className="absolute bottom-3 left-3 z-20 flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold text-navy sm:bottom-4 sm:left-5 sm:text-xs"
+          className="absolute bottom-[68px] left-3 z-20 flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold text-navy sm:bottom-4 sm:left-5 sm:text-xs"
           style={GLASS_CARD_STYLE}
         >
           <span>
@@ -883,7 +883,7 @@ export default function RoadTrip() {
 
         <a
           href="#gallery"
-          className="absolute bottom-3 right-3 z-20 rounded-full border border-white/50 bg-navy/90 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-lg backdrop-blur-sm transition hover:bg-gold hover:text-navy sm:bottom-4 sm:right-5 sm:text-xs"
+          className="absolute bottom-[68px] right-3 z-20 rounded-full border border-white/50 bg-navy/90 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-lg backdrop-blur-sm transition hover:bg-gold hover:text-navy sm:bottom-4 sm:right-5 sm:text-xs"
         >
           Skip Route ↓
         </a>

@@ -42,7 +42,7 @@
   /* Radii & Elevation */
   --r-card: 18px;
   --shadow-card: 0 12px 32px -16px rgba(16, 28, 53, 0.22);
-  --header-h: 76px;
+  --header-h: 74px;
 }
 
 @layer base {
@@ -264,6 +264,40 @@
   opacity: 0;
   animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: opacity, transform;
+}
+
+@keyframes sk-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.sk-shimmer {
+  background: linear-gradient(
+    90deg,
+    #e6dfd1 0%,
+    #f7f4ed 38%,
+    rgba(212, 175, 98, 0.22) 50%,
+    #f7f4ed 62%,
+    #e6dfd1 100%
+  );
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.6s ease-in-out infinite;
+}
+
+.sk-shimmer-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(212, 175, 98, 0.25) 55%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

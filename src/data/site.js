@@ -90,10 +90,11 @@ export const MIN_OUTSTATION_KM = 250
 
 export const billingTerms = [
   'Time & distance are calculated from our LDA Colony, Kanpur Road garage (includes small local buffer).',
+  'Local ₹1,800* (Sedan): Up to 8 hrs / 80 km within Lucknow (full-day applies after 6 hrs / 60 km). Extra km at ₹12/km; parking actuals.',
+  'Airport Flat ₹799* (Sedan): One-way pickup/drop between Lucknow city & Amausi Airport (up to 25 km). Airport parking extra at actuals; 30 min waiting included.',
   `Outstation trips have a minimum billing of ${MIN_OUTSTATION_KM} km per day.`,
   'Toll tax, state tax & parking charges are extra at actuals with receipts.',
-  'Night allowance applies after 10:00 PM.',
-  'After 6 hours / 60 km local duty, full-day rate is charged.',
+  'Night charge of ₹300 per night applies after 10:00 PM (+ toll tax & parking extra at actuals).',
 ]
 
 /**
@@ -163,8 +164,8 @@ export const fleet = [
     ],
     rates: [
       ['Outstation', '₹12 / km'],
-      ['Local', '₹1,800'],
-      ['Airport', '₹799 Flat*'],
+      ['Local (8 hr / 80 km)', '₹1,800*'],
+      ['Airport (1-way, ≤25 km)', '₹799 Flat*'],
     ],
   },
   {
@@ -182,8 +183,8 @@ export const fleet = [
     ],
     rates: [
       ['Outstation', '₹14 / km'],
-      ['Local', '₹2,500'],
-      ['Airport', '₹1,200 Flat*'],
+      ['Local (8 hr / 80 km)', '₹2,500*'],
+      ['Airport (1-way, ≤25 km)', '₹1,200 Flat*'],
     ],
   },
   {
@@ -201,7 +202,7 @@ export const fleet = [
     ],
     rates: [
       ['Outstation', '₹18 / km'],
-      ['Local', '₹3,400'],
+      ['Local (8 hr / 80 km)', '₹3,400*'],
       ['Special', 'Ayodhya Same Day Return (290 km): ₹5,200* + Tolls'],
     ],
   },

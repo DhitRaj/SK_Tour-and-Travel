@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="w-full max-w-md overflow-hidden rounded-2xl border border-line bg-card shadow-card">
         <div
           className="px-6 py-7"
-          style={{ background: 'linear-gradient(180deg, #021432 0%, #010e26 100%)' }}
+          style={{ background: 'linear-gradient(180deg, #173b5e 0%, #102a44 100%)' }}
         >
           <img
             src="/brand/logo-transparent.png"
