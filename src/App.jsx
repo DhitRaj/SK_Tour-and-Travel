@@ -177,17 +177,17 @@ export default function App() {
             style={{ transform: 'scaleX(0)' }}
           />
         </div>
-        <div className="mx-auto flex h-[74px] max-w-[1380px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex h-[74px] max-w-[1380px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <a
             href="#home"
             onClick={(e) => scrollToSection(e, '#home')}
-            className="flex shrink-0 items-center py-1"
+            className="absolute left-1/2 flex shrink-0 -translate-x-1/2 items-center py-1 lg:static lg:translate-x-0"
             aria-label={site.name}
           >
             <img
               src="/brand/logo-transparent.png"
               alt={`${site.name} — ${site.tagline}`}
-              className="h-12 w-auto object-contain sm:h-[54px]"
+              className="h-14 w-auto object-contain sm:h-[58px] lg:h-[54px]"
             />
           </a>
 
@@ -211,7 +211,7 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-3 lg:ml-0">
             <a
               href="#booking"
               onClick={(e) => scrollToSection(e, '#booking')}
@@ -244,58 +244,60 @@ export default function App() {
             </button>
           </div>
         </div>
+      </header>
 
-        {menu && (
-          <div className="absolute inset-x-0 top-full max-h-[calc(100svh-74px)] overflow-y-auto border-t border-white/10 bg-[#102a44] text-white shadow-2xl lg:hidden">
-            <nav aria-label="Mobile navigation" className="container divide-y divide-white/10 py-1.5">
-              {nav.map(([l, h]) => {
-                const active = act === h.slice(1)
-                return (
-                  <a
-                    key={h}
-                    href={h}
-                    onClick={(e) => scrollToSection(e, h)}
-                    className={`flex items-center justify-between py-2.5 text-[15px] font-medium transition ${
-                      active ? 'font-semibold text-gold' : 'text-white/90 hover:text-gold'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      {active && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
-                      {l}
-                    </span>
-                    <span className="text-base text-gold/80">›</span>
-                  </a>
-                )
-              })}
-            </nav>
-            <div className="container space-y-2 border-t border-white/10 pb-5 pt-3.5">
+      {menu && (
+        <div
+          className="fixed inset-x-0 bottom-0 top-[74px] z-50 overflow-y-auto border-t border-white/10 bg-[#102a44] pb-20 text-white shadow-2xl lg:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="container divide-y divide-white/10 py-1.5">
+            {nav.map(([l, h]) => {
+              const active = act === h.slice(1)
+              return (
+                <a
+                  key={h}
+                  href={h}
+                  onClick={(e) => scrollToSection(e, h)}
+                  className={`flex items-center justify-between py-2.5 text-[15px] font-medium transition ${
+                    active ? 'font-semibold text-gold' : 'text-white/90 hover:text-gold'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    {active && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
+                    {l}
+                  </span>
+                  <span className="text-base text-gold/80">›</span>
+                </a>
+              )
+            })}
+          </nav>
+          <div className="container space-y-2 border-t border-white/10 pb-5 pt-3.5">
+            <a
+              href="#booking"
+              onClick={(e) => scrollToSection(e, '#booking')}
+              className="btn-cta w-full py-2.5 font-hero text-sm font-bold uppercase tracking-wider"
+            >
+              Book Now
+            </a>
+            <div className="grid grid-cols-2 gap-2">
               <a
-                href="#booking"
-                onClick={(e) => scrollToSection(e, '#booking')}
-                className="btn-cta w-full py-2.5 font-hero text-sm font-bold uppercase tracking-wider"
+                href={`tel:${site.phone}`}
+                className="btn rounded-lg border border-white/20 bg-white/10 py-2.5 text-xs font-semibold text-white hover:bg-white/15"
               >
-                Book Now
+                Call Us
               </a>
-              <div className="grid grid-cols-2 gap-2">
-                <a
-                  href={`tel:${site.phone}`}
-                  className="btn rounded-lg border border-white/20 bg-white/10 py-2.5 text-xs font-semibold text-white hover:bg-white/15"
-                >
-                  Call Us
-                </a>
-                <a
-                  href={wa('Hello, I want to book a cab in Lucknow')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-wa rounded-lg py-2.5 text-xs font-semibold"
-                >
-                  WhatsApp
-                </a>
-              </div>
+              <a
+                href={wa('Namaste *SK TOUR & TRAVEL*,\nI want to book a cab in Lucknow.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-wa rounded-lg py-2.5 text-xs font-semibold"
+              >
+                WhatsApp
+              </a>
             </div>
           </div>
-        )}
-      </header>
+        </div>
+      )}
 
       <main>
         <Hero />
