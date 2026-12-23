@@ -314,7 +314,7 @@ export default function Mascot() {
           setHidden(false)
           triggerReaction('wave', 'Wapas aa gaya! Koi help chahiye to tap karo.')
         }}
-        className="fixed bottom-16 right-4 z-30 flex items-center gap-2 rounded-full border border-white/25 bg-ink px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-xl transition hover:bg-brand sm:bottom-5 sm:right-5"
+        className="fixed bottom-5 right-5 z-30 hidden items-center gap-2 rounded-full border border-white/25 bg-ink px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-xl transition hover:bg-brand sm:flex"
       >
         <span className="h-2 w-2 rounded-full bg-green-400" />
         Ask Guide
@@ -357,7 +357,7 @@ export default function Mascot() {
           aria-modal="false"
           aria-label="SK Yatra Tour Guide"
           onClick={(e) => e.stopPropagation()}
-          className={`animate-g-pop fixed bottom-4 z-40 flex max-h-[min(540px,calc(100svh-104px))] w-[min(345px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-line bg-card text-ink shadow-2xl sm:bottom-24 ${
+          className={`animate-g-pop fixed bottom-[72px] z-40 flex max-h-[min(540px,calc(100svh-140px))] w-[min(345px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-line bg-card text-ink shadow-2xl sm:bottom-24 ${
             drawerSide === 'left' ? 'left-3 sm:left-6' : 'right-3 sm:right-5'
           }`}
         >
