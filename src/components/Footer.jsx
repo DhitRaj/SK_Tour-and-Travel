@@ -29,24 +29,22 @@ export function Contact() {
     const id = `SK-${Date.now().toString(36).toUpperCase().slice(-5)}`
     const safeName = String(data.Name || '').trim().slice(0, 60)
     const safeDetails = String(data.Details || '').trim().slice(0, 400)
-    const webhookUrl = process.env.NEXT_PUBLIC_FORM_WEBHOOK_URL
-    if (webhookUrl) {
-      try {
-        await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id,
-            source: 'callback_form',
-            name: safeName,
-            phone: validPhone,
-            service: data.Service,
-            details: safeDetails,
-          }),
-        })
-      } catch {
-        // Fallback to WhatsApp
-      }
+    try {
+      await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id,
+          source: 'callback_form',
+          tripType: String(data.Service || 'Callback').slice(0, 30),
+          name: safeName,
+          phone: validPhone,
+          from: String(data.Service || 'Lucknow').slice(0, 100),
+          to: safeDetails.slice(0, 100),
+        }),
+      })
+    } catch {
+      // Never block WhatsApp fallback if API is unreachable
     }
 
     setSaving(false)
@@ -72,12 +70,12 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="section bg-paper">
-      <div className="glass-card container grid rounded-2xl lg:grid-cols-5">
+    <section id="contact" className="section bg-white">
+      <div className="container grid overflow-hidden rounded-3xl border border-[#ddd0c0] bg-white shadow-[0_18px_46px_-22px_rgba(23,43,66,0.18)] lg:grid-cols-5">
         <div
-          className="rounded-t-2xl p-6 text-white sm:p-8 lg:col-span-2 lg:rounded-l-2xl lg:rounded-tr-none"
+          className="p-6 text-white sm:p-10 lg:col-span-2"
           style={{
-            background: 'linear-gradient(160deg, var(--hero-from), var(--hero-to))',
+            background: 'linear-gradient(155deg, #172b42 0%, #24405f 100%)',
           }}
         >
           <h2 className="h-sec !text-white">Talk to us, any hour</h2>
@@ -87,7 +85,7 @@ export function Contact() {
           <dl className="mt-8 space-y-5 text-sm">
             <div>
               <dt className="text-white/90">Call</dt>
-              <dd className="font-hero text-2xl font-bold sm:text-3xl">
+              <dd className="font-body text-2xl font-extrabold tabular-nums sm:text-3xl">
                 <a href={`tel:${site.phone}`}>{site.phone}</a>
               </dd>
               {site.phone2 && (
@@ -186,7 +184,7 @@ export function Contact() {
           <button
             type="submit"
             disabled={saving}
-            className="btn-cta w-full font-hero text-xl font-bold uppercase disabled:opacity-70"
+            className="btn-cta w-full rounded-full py-3.5 font-body text-sm font-bold tracking-wide text-white disabled:opacity-70"
           >
             {saving ? 'Sending...' : 'Request Callback & WhatsApp'}
           </button>
@@ -198,33 +196,49 @@ export function Contact() {
 
 export function Footer() {
   const ColHead = ({ children }) => (
-    <h4 className="mb-4 font-hero text-xl font-bold uppercase text-white">
+    <h4 className="mb-4 font-hero text-lg font-bold text-[#172b42]">
       {children}
     </h4>
   )
 
   return (
-    <footer
-      className="text-sm text-white/90"
-      style={{ background: 'linear-gradient(180deg, #173b5e 0%, #102a44 100%)' }}
-    >
-      <div className="bg-gold text-navy">
-        <div className="container flex flex-wrap items-center justify-between gap-4 py-6">
-          <p className="font-hero text-2xl font-bold leading-snug sm:text-3xl">
-            Need a cab from Lucknow? Call or WhatsApp 24/7.
-          </p>
-          <a
-            href={wa('Hello, I want to book a cab')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full rounded-md bg-navy px-7 py-3 text-center font-hero text-sm font-bold uppercase tracking-wider text-white transition hover:brightness-110 sm:w-auto"
-          >
-            WhatsApp Now
-          </a>
+    <footer className="border-t border-[#ddd0c0] bg-[#ede0d1] text-sm text-[#77736d]">
+      {/* Refined Inset Editorial CTA Card */}
+      <div className="container pt-10 sm:pt-12">
+        <div
+          className="flex flex-col items-start justify-between gap-6 rounded-3xl px-6 py-8 text-white shadow-[0_20px_48px_-22px_rgba(23,43,66,0.34)] sm:flex-row sm:items-center sm:px-10 sm:py-10"
+          style={{ background: 'linear-gradient(135deg, #172b42 0%, #24405f 100%)' }}
+        >
+          <div className="max-w-xl">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f47724]">
+              24/7 Dispatch Desk
+            </span>
+            <p className="mt-1.5 font-hero text-2xl font-bold leading-snug text-white sm:text-3xl">
+              Need a cab from Lucknow? We&apos;re ready whenever you are.
+            </p>
+          </div>
+          <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:shrink-0">
+            <a
+              href={wa('Hello, I want to book a cab')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#f47724] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-8px_rgba(244,119,36,0.5)] transition hover:bg-[#d96416] sm:flex-none"
+            >
+              <span>WhatsApp Now</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={`tel:${site.phone}`}
+              className="inline-flex flex-1 items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 sm:flex-none"
+            >
+              Call Now
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="container grid gap-8 pb-12 pt-12 sm:gap-10 sm:pt-14 md:grid-cols-2 lg:grid-cols-4">
+      {/* Main Editorial Footer Columns on Warm Beige (#EDE0D1) */}
+      <div className="container grid gap-9 pb-12 pt-12 sm:gap-10 sm:pt-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <a
             href="#home"
@@ -233,36 +247,44 @@ export function Footer() {
               window.scrollTo({ top: 0, behavior: 'smooth' })
               if (window.location.hash) window.history.replaceState(null, '', window.location.pathname)
             }}
-            className="mb-4 inline-flex items-center"
+            className="mb-4 inline-flex items-center gap-2.5"
             aria-label={site.name}
           >
             <img
-              src="/brand/logo-transparent.png"
-              alt={`${site.name} — ${site.tagline}`}
-              className="h-16 w-auto object-contain sm:h-[72px]"
+              src="/brand/sk-mark-transparent.png"
+              alt={site.name}
+              className="h-9 w-auto object-contain"
             />
+            <div className="leading-tight">
+              <span className="block font-hero text-base font-bold text-[#172b42]">
+                SK Tour &amp; Travel
+              </span>
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#77736d]">
+                Explore More · Travel Better
+              </span>
+            </div>
           </a>
-          <p>
+          <p className="leading-relaxed text-[#77736d]">
             Cab rental, airport transfers, pilgrimage packages, Tempo Travellers and
             luxury buses in Lucknow, UP.
           </p>
-          <ul className="mt-4 space-y-1">
+          <ul className="mt-4 space-y-1.5 font-medium text-[#172b42]">
             <li>
-              <a href={`tel:${site.phone}`} className="hover:text-white">
+              <a href={`tel:${site.phone}`} className="transition hover:text-[#f47724]">
                 {site.phone}
               </a>
             </li>
             {site.phone2 && (
               <li>
-                <a href={`tel:${site.phone2}`} className="hover:text-white">
+                <a href={`tel:${site.phone2}`} className="transition hover:text-[#f47724]">
                   {site.phone2}
                 </a>
               </li>
             )}
-            <li className="break-all">
+            <li className="break-all font-normal text-[#77736d]">
               <a
                 href={mailto('Cab Booking Inquiry — SK TOUR & TRAVEL', 'Namaste SK TOUR & TRAVEL,\n\nI want to inquire about cab booking.\n')}
-                className="hover:text-white hover:underline"
+                className="transition hover:text-[#f47724] hover:underline"
               >
                 {site.email}
               </a>
@@ -282,7 +304,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={name}
-                  className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-xs font-bold text-white transition hover:bg-gold hover:text-navy"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-[#ddd0c0] bg-white text-xs font-bold text-[#172b42] transition hover:border-[#f47724] hover:bg-[#f47724] hover:text-white"
                 >
                   {label}
                 </a>
@@ -295,7 +317,7 @@ export function Footer() {
           <ul className="space-y-2">
             {[...fleet.map((f) => f.title), 'Lucknow Airport Taxi'].map((t) => (
               <li key={t}>
-                <a href="#fleet" className="hover:text-white">
+                <a href="#fleet" className="transition hover:text-[#172b42] hover:underline">
                   {t}
                 </a>
               </li>
@@ -308,7 +330,7 @@ export function Footer() {
           <ul className="space-y-2">
             {packages.map((p) => (
               <li key={p.title}>
-                <a href="#packages" className="hover:text-white">
+                <a href="#packages" className="transition hover:text-[#172b42] hover:underline">
                   {p.title}
                 </a>
               </li>
@@ -318,26 +340,26 @@ export function Footer() {
 
         <div>
           <ColHead>Google Verified</ColHead>
-          <div className="glass-dark rounded-2xl p-4">
-            <p className="font-hero text-4xl font-extrabold text-[var(--cta)]">
-              ★ {site.rating}
+          <div className="rounded-2xl border border-[#ddd0c0] bg-white p-5 shadow-[0_10px_28px_-18px_rgba(23,43,66,0.16)]">
+            <p className="font-body text-4xl font-extrabold tracking-tight text-[#172b42] tabular-nums">
+              <span className="text-[#f47724]">★</span> {site.rating}
             </p>
-            <p className="text-xs">Rated by 500+ passengers</p>
+            <p className="mt-1 text-xs text-[#77736d]">Rated by 500+ passengers on Google</p>
             <a
               href={site.google}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-cta mt-3 w-full"
+              className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#172b42] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#f47724]"
             >
               Open Google Profile
             </a>
           </div>
-          <p className="mb-2 mt-4 text-xs">We accept</p>
+          <p className="mb-2 mt-4 text-xs font-semibold text-[#172b42]">We accept</p>
           <div className="flex flex-wrap gap-2">
             {['UPI', 'Cash', 'Net Banking'].map((p) => (
               <span
                 key={p}
-                className="rounded-full border border-white/20 px-3 py-1 text-xs"
+                className="rounded-full border border-[#ddd0c0] bg-[#f8f1e9] px-3 py-1 text-xs font-medium text-[#172b42]"
               >
                 {p}
               </span>
@@ -346,28 +368,31 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container border-t border-white/10 py-5 text-center text-xs">
-        <div className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[11px] text-white/75">
-          <a href="/lucknow-to-ayodhya-cab" className="hover:text-gold hover:underline">
-            Lucknow to Ayodhya Cab
-          </a>
-          <a href="/lucknow-to-varanasi-cab" className="hover:text-gold hover:underline">
-            Lucknow to Varanasi Cab
-          </a>
-          <a href="/lucknow-to-prayagraj-cab" className="hover:text-gold hover:underline">
-            Lucknow to Prayagraj Cab
-          </a>
-          <a href="/lucknow-to-naimisharanya-cab" className="hover:text-gold hover:underline">
-            Lucknow to Naimisharanya Cab
-          </a>
-          <a href="/lucknow-airport-taxi" className="hover:text-gold hover:underline">
-            Lucknow Airport Taxi
-          </a>
-          <a href="/tempo-traveller-lucknow" className="hover:text-gold hover:underline">
-            Tempo Traveller Lucknow
-          </a>
+      {/* Clean Bottom Legal & Route Bar */}
+      <div className="border-t border-[#ddd0c0] bg-[#f8f1e9]/60">
+        <div className="container py-5 text-center text-xs text-[#77736d]">
+          <div className="mb-2.5 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[11px]">
+            <a href="/lucknow-to-ayodhya-cab" className="transition hover:text-[#f47724] hover:underline">
+              Lucknow to Ayodhya Cab
+            </a>
+            <a href="/lucknow-to-varanasi-cab" className="transition hover:text-[#f47724] hover:underline">
+              Lucknow to Varanasi Cab
+            </a>
+            <a href="/lucknow-to-prayagraj-cab" className="transition hover:text-[#f47724] hover:underline">
+              Lucknow to Prayagraj Cab
+            </a>
+            <a href="/lucknow-to-naimisharanya-cab" className="transition hover:text-[#f47724] hover:underline">
+              Lucknow to Naimisharanya Cab
+            </a>
+            <a href="/lucknow-airport-taxi" className="transition hover:text-[#f47724] hover:underline">
+              Lucknow Airport Taxi
+            </a>
+            <a href="/tempo-traveller-lucknow" className="transition hover:text-[#f47724] hover:underline">
+              Tempo Traveller Lucknow
+            </a>
+          </div>
+          <p className="text-[#172b42]/80">© 2026 {site.name} Lucknow. All Rights Reserved.</p>
         </div>
-        <p>© 2026 {site.name} Lucknow. All Rights Reserved.</p>
       </div>
     </footer>
   )

@@ -63,7 +63,7 @@ const STARS = [
   [29, 30, 1.2, 0.3], [59, 31, 1.3, 2.0], [95, 28, 1.8, 1.3], [8, 36, 1.3, 2.6],
 ]
 
-const HEADER = 74
+const HEADER = 68
 const HOLD_START = 0.06 // hold Lucknow cleanly on entry
 const HOLD_END = 0.86   // generous 14% (~75vh) hold ON Varanasi before releasing to Gallery
 const STOP_SPACING = 760
@@ -75,52 +75,105 @@ function LandmarkSvg({ type }) {
   if (type === 'lucknow') {
     return (
       <svg viewBox="0 0 240 150" className="h-32 w-auto sm:h-40" aria-hidden="true">
-        <path d="M18 150V88q0-30 30-30t30 30v62H18zm144 0V88q0-30 30-30t30 30v62h-60z" fill="#0b2433" opacity=".42" />
-        <path d="M62 150V72q0-44 58-54 58 10 58 54v78H62z" fill="#0e4f6e" opacity=".9" />
-        <path d="M94 150V104q0-28 26-34 26 6 26 34v46H94z" fill="#d9eef8" opacity=".72" />
+        <path d="M18 150V88q0-30 30-30t30 30v62H18zm144 0V88q0-30 30-30t30 30v62h-60z" fill="#172b42" opacity=".48" />
+        <path d="M62 150V72q0-44 58-54 58 10 58 54v78H62z" fill="#24405f" opacity=".95" />
+        <path d="M94 150V104q0-28 26-34 26 6 26 34v46H94z" fill="#f3e3cc" opacity=".82" />
         <circle cx="120" cy="24" r="6" fill="#fde68a" />
-        <path d="M120 4v18M112 12h16" stroke="#cc4b0c" strokeWidth="3.5" strokeLinecap="round" />
-        <rect x="0" y="142" width="240" height="8" fill="#0b2433" opacity=".32" />
+        <path d="M120 4v18M112 12h16" stroke="#f47724" strokeWidth="3.5" strokeLinecap="round" />
+        <rect x="0" y="142" width="240" height="8" fill="#172b42" opacity=".42" />
       </svg>
     )
   }
   if (type === 'ayodhya') {
     return (
       <svg viewBox="0 0 260 155" className="h-32 w-auto sm:h-40" aria-hidden="true">
-        <path d="M22 155V106l28-30 28 30v49H22zm160 0V106l28-30 28 30v49h-56z" fill="#b45309" opacity=".82" />
-        <path d="M74 155V80l56-64 56 64v75H74z" fill="#d97706" opacity=".95" />
-        <path d="M98 155V96l32-38 32 38v59H98z" fill="#f59e0b" opacity=".7" />
-        <path d="M116 155v-34q0-16 14-16t14 16v34h-28z" fill="#7c2d12" opacity=".48" />
-        <line x1="130" y1="6" x2="130" y2="24" stroke="#cc4b0c" strokeWidth="3.5" />
-        <polygon points="130,6 160,13 130,20" fill="#cc4b0c" />
-        <rect x="0" y="147" width="260" height="8" fill="#7c2d12" opacity=".36" />
+        <path d="M22 155V106l28-30 28 30v49H22zm160 0V106l28-30 28 30v49h-56z" fill="#b85d28" opacity=".86" />
+        <path d="M74 155V80l56-64 56 64v75H74z" fill="#d97530" opacity=".96" />
+        <path d="M98 155V96l32-38 32 38v59H98z" fill="#eb9b58" opacity=".78" />
+        <path d="M116 155v-34q0-16 14-16t14 16v34h-28z" fill="#6b2e13" opacity=".55" />
+        <line x1="130" y1="6" x2="130" y2="24" stroke="#f47724" strokeWidth="3.5" />
+        <polygon points="130,6 162,13 130,20" fill="#f47724" className="animate-rt-flag" />
+        <line x1="50" y1="64" x2="50" y2="76" stroke="#f47724" strokeWidth="2" />
+        <polygon points="50,64 68,68 50,72" fill="#f47724" className="animate-rt-flag" style={{ animationDelay: '0.45s' }} />
+        <line x1="210" y1="64" x2="210" y2="76" stroke="#f47724" strokeWidth="2" />
+        <polygon points="210,64 228,68 210,72" fill="#f47724" className="animate-rt-flag" style={{ animationDelay: '0.9s' }} />
+        <rect x="0" y="147" width="260" height="8" fill="#6b2e13" opacity=".4" />
       </svg>
     )
   }
   if (type === 'prayagraj') {
     return (
       <svg viewBox="0 0 260 150" className="h-32 w-auto sm:h-40" aria-hidden="true">
-        <rect x="0" y="114" width="260" height="36" fill="#0284c7" opacity=".58" />
-        <path d="M10 116Q65 44 130 116Q195 44 250 116" fill="none" stroke="#0b2433" strokeWidth="5.5" opacity=".8" />
-        <rect x="125" y="14" width="10" height="104" fill="#0b2433" opacity=".8" />
-        <line x1="130" y1="18" x2="40" y2="114" stroke="#0b2433" strokeWidth="2.2" opacity=".55" />
-        <line x1="130" y1="18" x2="220" y2="114" stroke="#0b2433" strokeWidth="2.2" opacity=".55" />
-        <line x1="130" y1="36" x2="72" y2="114" stroke="#0b2433" strokeWidth="1.8" opacity=".45" />
-        <line x1="130" y1="36" x2="188" y2="114" stroke="#0b2433" strokeWidth="1.8" opacity=".45" />
-        <path d="M12 128q26-6 52 0t52 0 52 0 52 0 28 0" fill="none" stroke="#fef3c7" strokeWidth="2.5" opacity=".82" />
+        <rect x="0" y="114" width="260" height="36" fill="#3a6b94" opacity=".72" />
+        <path d="M10 116Q65 44 130 116Q195 44 250 116" fill="none" stroke="#172b42" strokeWidth="5.5" opacity=".88" />
+        <rect x="125" y="14" width="10" height="104" fill="#172b42" opacity=".9" />
+        <line x1="130" y1="18" x2="40" y2="114" stroke="#172b42" strokeWidth="2.2" opacity=".62" />
+        <line x1="130" y1="18" x2="220" y2="114" stroke="#172b42" strokeWidth="2.2" opacity=".62" />
+        <line x1="130" y1="36" x2="72" y2="114" stroke="#172b42" strokeWidth="1.8" opacity=".48" />
+        <line x1="130" y1="36" x2="188" y2="114" stroke="#172b42" strokeWidth="1.8" opacity=".48" />
+        <path d="M12 128q26-6 52 0t52 0 52 0 52 0 28 0" fill="none" stroke="#f8e5cc" strokeWidth="2.5" opacity=".85" className="animate-rt-ripple" />
       </svg>
     )
   }
   return (
     <svg viewBox="0 0 260 155" className="h-32 w-auto sm:h-40" aria-hidden="true">
-      <rect x="0" y="122" width="260" height="33" fill="#0b2433" opacity=".6" />
-      <path d="M22 122V86l20-28 20 28v36H22zm52 0V74l28-38 28 38v48H74zm64 0V82l24-32 24 32v40h-48zm54 0V90l20-24 20 24v32h-40z" fill="#1e293b" opacity=".9" />
-      <circle cx="102" cy="36" r="3" fill="#fde68a" />
-      <circle cx="162" cy="50" r="3" fill="#fde68a" />
+      <rect x="0" y="122" width="260" height="33" fill="#172b42" opacity=".72" />
+      <path d="M22 122V86l20-28 20 28v36H22zm52 0V74l28-38 28 38v48H74zm64 0V82l24-32 24 32v40h-48zm54 0V90l20-24 20 24v32h-40z" fill="#24405f" opacity=".95" />
+      <circle cx="102" cy="36" r="3" fill="#fde68a" className="animate-rt-flicker" />
+      <circle cx="162" cy="50" r="3" fill="#fde68a" className="animate-rt-flicker" style={{ animationDelay: '0.6s' }} />
       {[42, 82, 128, 174, 216].map((x, idx) => (
-        <ellipse key={idx} cx={x} cy={134 + (idx % 2) * 5} rx="6" ry="2.2" fill="#fde68a" opacity=".92" />
+        <ellipse
+          key={idx}
+          cx={x}
+          cy={134 + (idx % 2) * 5}
+          rx="6"
+          ry="2.2"
+          fill="#f47724"
+          className="animate-rt-flicker"
+          style={{ animationDelay: `${idx * 0.35}s` }}
+        />
       ))}
-      <path d="M18 144h224" stroke="#fbbf24" strokeWidth="2" opacity=".52" />
+      <path d="M18 144h224" stroke="#fde68a" strokeWidth="2" opacity=".58" className="animate-rt-ripple" />
+    </svg>
+  )
+}
+
+function TreeSvg({ idKey = '0', variant = 'full', size = 'md', className = '', style }) {
+  const dims =
+    size === 'lg'
+      ? 'h-28 w-auto sm:h-32'
+      : size === 'sm'
+        ? 'h-20 w-auto sm:h-24'
+        : 'h-24 w-auto sm:h-28'
+  const gid = `rt-leaf-${variant}-${size}-${idKey}`
+  return (
+    <svg viewBox="0 0 90 112" className={`${dims} ${className}`} style={style} aria-hidden="true">
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={variant === 'warm' ? '#7ba372' : '#6f9b78'} />
+          <stop offset="52%" stopColor={variant === 'warm' ? '#497353' : '#3d6654'} />
+          <stop offset="100%" stopColor="#26473a" />
+        </linearGradient>
+      </defs>
+      {/* Trunk & branching limbs */}
+      <path d="M41 112 L42 66 L48 66 L49 112 Z" fill="#5b412d" />
+      <path d="M44 82 L31 67 M46 78 L60 65" stroke="#4a3423" strokeWidth="3" strokeLinecap="round" />
+      {/* Layered lush botanical canopy with distinct leaf lobes */}
+      <circle cx="28" cy="56" r="18" fill="#2c5041" />
+      <circle cx="62" cy="56" r="18" fill="#2c5041" />
+      <circle cx="45" cy="40" r="24" fill={`url(#${gid})`} />
+      <circle cx="26" cy="46" r="15" fill={`url(#${gid})`} />
+      <circle cx="64" cy="46" r="15" fill={`url(#${gid})`} />
+      <circle cx="45" cy="24" r="14" fill={variant === 'warm' ? '#8ab27b' : '#7ba682'} />
+      {/* Crisp sunlit top leaf highlights */}
+      <path d="M34 26 Q42 15 51 22 Q43 29 34 26 Z" fill="#b4d0a1" opacity="0.72" />
+      <path d="M18 44 Q24 35 33 41 Q26 47 18 44 Z" fill="#a2c494" opacity="0.58" />
+      <path d="M55 37 Q63 29 70 36 Q62 42 55 37 Z" fill="#a2c494" opacity="0.58" />
+      <ellipse cx="42" cy="54" rx="11" ry="7" fill="#5a8569" opacity="0.48" />
+      <ellipse cx="56" cy="52" rx="7" ry="5" fill="#4f785d" opacity="0.42" />
+      {/* Small dark leaf depth pockets */}
+      <path d="M32 62 Q38 56 44 63 Q38 66 32 62 Z" fill="#1f3b30" opacity="0.55" />
+      <path d="M51 60 Q57 55 62 61 Q56 64 51 60 Z" fill="#1f3b30" opacity="0.5" />
     </svg>
   )
 }
@@ -150,38 +203,40 @@ function StopCard({ i, pkg }) {
       style={GLASS_CARD_STYLE}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/60 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-navy shadow-sm">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd0c0] bg-white/85 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#172b42] sm:text-[11px]">
           Stop {i + 1} of {STOPS.length} · {stop.city}
           {stop.sub ? ` (${stop.sub})` : ''}
         </span>
-        <span className="rounded-full border border-gold/50 bg-gold/25 px-2.5 py-0.5 text-[11px] font-bold text-navy">
+        <span className="rounded-full border border-[#f47724]/30 bg-[#fdefe4] px-2.5 py-0.5 text-[10px] font-bold text-[#d96416] sm:text-[11px]">
           {stop.directKm}
         </span>
       </div>
 
-      <h3 className="mt-2 font-hero text-xl font-bold leading-snug text-navy sm:text-3xl">
+      <h3 className="mt-2 font-hero text-lg font-bold leading-snug text-[#172b42] sm:text-2xl">
         {pkg.title}
       </h3>
-      <p className="mt-1.5 text-xs font-semibold text-navy/85">{stop.bestRoute}</p>
-      <p className="mt-0.5 text-[11px] font-medium text-navy/70">{stop.driveTime} · {pkg.dur}</p>
+      <p className="mt-1 text-[11px] font-semibold text-[#172b42]/85 sm:text-xs">{stop.bestRoute}</p>
+      <p className="mt-0.5 text-[11px] font-medium text-[#77736d]">{stop.driveTime} · {pkg.dur}</p>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/50 pt-3">
-        <p className="text-xs font-medium text-navy/80">
-          Starting from{' '}
-          <b className="font-hero text-2xl text-navy sm:text-3xl">{pkg.price}</b>{' '}
-          {pkg.unit}
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#ddd0c0]/70 pt-2.5">
+        <p className="flex flex-wrap items-baseline gap-1.5 text-[11px] font-medium text-[#77736d] sm:text-xs">
+          <span>Starting from</span>
+          <b className="font-body text-xl font-extrabold leading-none text-[#172b42] tabular-nums sm:text-2xl">
+            {pkg.price}
+          </b>
+          <span>{pkg.unit}</span>
         </p>
         <div className="flex flex-wrap gap-2">
           <a
-            className="btn-cta px-4 py-2 font-hero text-base font-bold uppercase shadow-md sm:px-5 sm:text-lg"
+            className="btn-cta min-h-[38px] rounded-full px-4 py-1.5 font-body text-xs font-bold tracking-wide text-white shadow-md sm:min-h-[40px] sm:px-5 sm:text-sm"
             href={wa(`Namaste *SK TOUR & TRAVEL*,\nI want to book *${pkg.title}*\n${stop.bestRoute}\nPlease share availability & fare.`)}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Book Tour
+            Book Tour →
           </a>
           <a
-            className="btn rounded-lg border border-white/70 bg-white/55 px-4 py-2 text-xs font-bold text-navy shadow-sm backdrop-blur-sm transition hover:bg-white/85 sm:text-sm"
+            className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-[#ddd0c0] bg-white/85 px-3.5 py-1.5 text-xs font-bold text-[#172b42] shadow-sm transition hover:border-[#f47724] hover:text-[#f47724] sm:min-h-[40px] sm:px-4 sm:text-sm"
             href="#packages"
           >
             All Packages
@@ -454,13 +509,13 @@ export default function RoadTrip() {
           height: `calc(100svh - ${HEADER}px)`,
         }}
       >
-        {/* Dynamic Sky: Morning -> Golden Hour -> Deep Night */}
+        {/* Dynamic Sky: Editorial Morning -> Golden Hour -> Deep Navy Night */}
         <div
           ref={skyMorningRef}
           aria-hidden="true"
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(180deg, #2788c2 0%, #8ed1ef 50%, #e4f5fc 80%, #e4f5fc 100%)',
+            background: 'linear-gradient(180deg, #4b7da8 0%, #9cbdd6 48%, #efe7dc 82%, #f8f1e9 100%)',
           }}
         />
         <div
@@ -468,7 +523,7 @@ export default function RoadTrip() {
           aria-hidden="true"
           className="absolute inset-0 opacity-0"
           style={{
-            background: 'linear-gradient(180deg, #35679b 0%, #d49a6f 50%, #fde7c2 80%, #fde7c2 100%)',
+            background: 'linear-gradient(180deg, #2d4c70 0%, #d48c58 46%, #f4c89a 78%, #f8e5cc 100%)',
           }}
         />
         <div
@@ -476,7 +531,7 @@ export default function RoadTrip() {
           aria-hidden="true"
           className="absolute inset-0 opacity-0"
           style={{
-            background: 'linear-gradient(180deg, #071324 0%, #102744 50%, #243b55 82%, #2c4257 100%)',
+            background: 'linear-gradient(180deg, #0d1a2b 0%, #172b42 48%, #24405f 82%, #2d4969 100%)',
           }}
         />
 
@@ -620,23 +675,46 @@ export default function RoadTrip() {
           ))}
         </div>
 
-        {/* Layer 2: Organic SVG Rolling Distant Hills */}
+        {/* Layer 2: Multi-layered Gradient Mountain Range + Rolling Foothills */}
         <div
           ref={worldFarRef}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[120px] left-0 will-change-transform sm:bottom-[132px]"
+          className="pointer-events-none absolute bottom-[174px] left-0 will-change-transform sm:bottom-[130px]"
           style={{ width: '3800px' }}
         >
-          <svg viewBox="0 0 3800 180" className="h-[130px] w-[3800px] sm:h-[165px]" preserveAspectRatio="none">
+          <svg viewBox="0 0 3800 220" className="h-[155px] w-[3800px] sm:h-[195px]" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="rt-mtn-far" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#8ba6b8" stopOpacity="0.82" />
+                <stop offset="55%" stopColor="#b4c4c0" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#d8dfd6" stopOpacity="0.65" />
+              </linearGradient>
+              <linearGradient id="rt-mtn-mid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#587b75" />
+                <stop offset="62%" stopColor="#75948a" />
+                <stop offset="100%" stopColor="#94ab9f" />
+              </linearGradient>
+              <linearGradient id="rt-mtn-near" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#3c6252" />
+                <stop offset="100%" stopColor="#587e6c" />
+              </linearGradient>
+            </defs>
+            {/* Distant alpine peak ridge */}
             <path
-              d="M0 180 L0 110 Q180 28 380 96 T760 88 T1140 62 T1520 98 T1900 54 T2280 96 T2660 66 T3040 100 T3420 58 T3800 94 L3800 180 Z"
-              fill="#6fae99"
-              opacity="0.65"
+              d="M0 220 L0 128 L140 52 L285 112 L460 28 L645 104 L830 42 L1030 116 L1240 24 L1460 98 L1670 38 L1880 112 L2100 22 L2320 96 L2520 44 L2740 118 L2960 26 L3170 98 L3380 40 L3580 114 L3800 58 L3800 220 Z"
+              fill="url(#rt-mtn-far)"
             />
+            {/* Mid mountain range with natural slopes */}
             <path
-              d="M0 180 L0 132 Q220 72 440 124 T880 116 T1320 96 T1760 128 T2200 92 T2640 126 T3080 104 T3520 128 L3800 110 L3800 180 Z"
-              fill="#4d9379"
-              opacity="0.82"
+              d="M0 220 L0 148 Q120 82 260 132 L430 78 L620 142 Q780 68 960 128 L1160 72 L1380 140 Q1560 66 1760 130 L1980 74 L2190 138 Q2390 64 2590 128 L2790 78 L3000 140 Q3200 70 3400 132 L3610 80 L3800 144 L3800 220 Z"
+              fill="url(#rt-mtn-mid)"
+              opacity="0.92"
+            />
+            {/* Foreground lush rolling foothills */}
+            <path
+              d="M0 220 L0 164 Q190 108 420 156 T880 148 T1360 160 T1840 144 T2320 158 T2800 146 T3280 158 T3800 148 L3800 220 Z"
+              fill="url(#rt-mtn-near)"
+              opacity="0.96"
             />
           </svg>
         </div>
@@ -645,7 +723,7 @@ export default function RoadTrip() {
         <div
           ref={worldMidRef}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[114px] left-0 h-[250px] will-change-transform sm:bottom-[128px]"
+          className="pointer-events-none absolute bottom-[170px] left-0 h-[250px] will-change-transform sm:bottom-[128px]"
           style={{ width: '3600px' }}
         >
           {STOPS.map((stop, idx) => (
@@ -654,19 +732,20 @@ export default function RoadTrip() {
               className="absolute bottom-0 flex -translate-x-1/2 items-end"
               style={{ left: `calc(min(48vw, 480px) + ${idx * STOP_SPACING}px)` }}
             >
-              <div className="mr-8 flex flex-col items-center">
-                <div className="relative h-16 w-14 rounded-full bg-[#2b8255] shadow-inner sm:h-20 sm:w-16">
-                  <div className="absolute right-2 top-2 h-8 w-8 rounded-full bg-[#3ea670] opacity-65" />
-                </div>
-                <div className="-mt-1 h-8 w-3 bg-[#6b4423]" />
-              </div>
+              <TreeSvg
+                idKey={`l-${idx}`}
+                variant={idx % 2 === 0 ? 'cool' : 'warm'}
+                size="lg"
+                className="animate-rt-sway mr-6"
+                style={{ animationDelay: `${idx * 0.6}s`, animationDuration: `${4.1 + (idx % 3) * 0.5}s` }}
+              />
 
               <div className="relative flex flex-col items-center">
-                <div className="mb-1 rounded-lg border-2 border-white bg-[#0a6c99] px-3 py-1 text-center shadow-lg">
-                  <p className="font-hero text-base font-extrabold uppercase leading-none tracking-wide text-white sm:text-lg">
+                <div className="mb-1 rounded-lg border border-[#f8f1e9]/80 bg-[#172b42] px-3 py-1 text-center shadow-lg">
+                  <p className="font-hero text-base font-bold leading-none tracking-wide text-white sm:text-lg">
                     {stop.city}
                   </p>
-                  <p className="text-[10px] font-semibold text-amber-200">{stop.boardSub}</p>
+                  <p className="mt-0.5 text-[10px] font-semibold text-[#f47724]">{stop.boardSub}</p>
                 </div>
                 <LandmarkSvg type={stop.landmark} />
               </div>
@@ -689,29 +768,35 @@ export default function RoadTrip() {
                   />
                   <div className="h-28 w-1.5 bg-[#334155]" />
                 </div>
-                <div className="hidden flex-col items-center sm:flex">
-                  <div className="h-16 w-14 rounded-full bg-[#226e47]" />
-                  <div className="-mt-1 h-8 w-3 bg-[#6b4423]" />
-                </div>
-                <div className="hidden flex-col items-center sm:flex">
-                  <div className="h-12 w-10 rounded-full bg-[#319060]" />
-                  <div className="-mt-1 h-6 w-2 bg-[#6b4423]" />
-                </div>
+                <TreeSvg
+                  idKey={`r1-${idx}`}
+                  variant="warm"
+                  size="md"
+                  className="animate-rt-sway hidden sm:block"
+                  style={{ animationDelay: `${idx * 0.8 + 0.3}s`, animationDuration: '4.6s' }}
+                />
+                <TreeSvg
+                  idKey={`r2-${idx}`}
+                  variant="cool"
+                  size="sm"
+                  className="animate-rt-sway hidden sm:block"
+                  style={{ animationDelay: `${idx * 0.5 + 0.9}s`, animationDuration: '3.9s' }}
+                />
               </div>
             </div>
           ))}
         </div>
 
-        {/* Layer 4: Asphalt Expressway */}
+        {/* Layer 4: Asphalt Expressway (raised above sticky mobile bottom bar!) */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[116px] sm:h-[128px]"
+          className="absolute inset-x-0 bottom-[56px] h-[116px] sm:bottom-0 sm:h-[128px]"
           style={{
-            background: 'linear-gradient(180deg, #35414b 0%, #263038 55%, #1d252b 100%)',
+            background: 'linear-gradient(180deg, #2d3844 0%, #202933 55%, #171e26 100%)',
           }}
         >
-          <div className="h-3 w-full bg-[#358f5f]" />
-          <div className="h-1.5 w-full bg-amber-400/90" />
+          <div className="h-3 w-full bg-[#4c6b5c]" />
+          <div className="h-1.5 w-full bg-[#f47724]/90" />
 
           <div className="relative flex h-[80px] items-center overflow-hidden sm:h-[90px]">
             <div
@@ -720,17 +805,27 @@ export default function RoadTrip() {
               style={{ width: '5600px' }}
             >
               {Array.from({ length: 56 }).map((_, i) => (
-                <div key={i} className="h-2 w-16 shrink-0 rounded-full bg-white/85" />
+                <div key={i} className="h-2 w-16 shrink-0 rounded-full bg-[#f8f1e9]/85" />
               ))}
             </div>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 h-2 bg-[#161c21]" />
+          <div className="absolute inset-x-0 bottom-0 h-2 bg-[#11161c]" />
         </div>
 
-        {/* Layer 5: 2D Illustrated Innova Crysta Tour SUV */}
-        <div className="pointer-events-none absolute bottom-[34px] left-1/2 z-10 -translate-x-1/2 sm:bottom-[42px]">
+        {/* Layer 5: 2D Illustrated Innova Crysta Tour SUV (both wheels clearly ON the road above mobile sticky bar!) */}
+        <div className="pointer-events-none absolute bottom-[88px] left-1/2 z-10 -translate-x-1/2 sm:bottom-[42px]">
           <div ref={carRef} className="relative will-change-transform">
+            {/* Soft Continuous Silencer Exhaust Smoke Puffs (pure GPU transform+opacity) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-3 bottom-6 flex items-center"
+            >
+              <span className="animate-rt-smoke h-2.5 w-2.5 rounded-full bg-[#f8f1e9]/75" />
+              <span className="animate-rt-smoke -ml-1.5 h-3 w-3 rounded-full bg-[#f8f1e9]/55" style={{ animationDelay: '0.6s' }} />
+              <span className="animate-rt-smoke -ml-2 h-3.5 w-3.5 rounded-full bg-[#f8f1e9]/40" style={{ animationDelay: '1.2s' }} />
+            </div>
+
             <div
               ref={exhaustRef}
               aria-hidden="true"
@@ -745,14 +840,14 @@ export default function RoadTrip() {
             <div
               ref={headlightRef}
               aria-hidden="true"
-              className="absolute -right-36 bottom-4 h-24 w-44 rounded-r-full bg-gradient-to-r from-amber-100/80 via-amber-100/28 to-transparent blur-sm transition-opacity sm:-right-48 sm:bottom-6 sm:h-28 sm:w-56"
+              className="absolute -right-24 bottom-3 h-20 w-28 rounded-r-full bg-gradient-to-r from-amber-100/80 via-amber-100/28 to-transparent blur-sm transition-opacity sm:-right-48 sm:bottom-6 sm:h-28 sm:w-56"
               style={{
                 opacity: 0.28,
                 clipPath: 'polygon(0% 34%, 100% 0%, 100% 100%, 0% 66%)',
               }}
             />
 
-            <div className="relative w-[240px] sm:w-[320px] md:w-[360px]">
+            <div className="relative w-[225px] min-[400px]:w-[250px] sm:w-[320px] md:w-[360px]">
               <img
                 src="/assets/roadtrip/tour-suv.webp"
                 alt="SK TOUR & TRAVEL Innova Crysta Tour SUV"
@@ -781,20 +876,20 @@ export default function RoadTrip() {
           />
         </div>
 
-        {/* Live Speed, Circuit Distance & Time-of-Day HUD */}
+        {/* Desktop Live Speed, Circuit Distance & Time-of-Day HUD */}
         <div
-          className="absolute bottom-[68px] left-3 z-20 flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold text-navy sm:bottom-4 sm:left-5 sm:text-xs"
+          className="absolute bottom-4 left-5 z-20 hidden items-center gap-2.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-[#172b42] sm:flex"
           style={GLASS_CARD_STYLE}
         >
           <span>
-            <b className="font-hero text-base text-navy">{hud.km}</b> / {TOTAL_CIRCUIT_KM} km
+            <b className="font-body text-base font-extrabold text-[#172b42] tabular-nums">{hud.km}</b> / {TOTAL_CIRCUIT_KM} km
           </span>
-          <span className="h-3 w-px bg-navy/25" />
+          <span className="h-3 w-px bg-[#172b42]/25" />
           <span>
-            <b className="font-hero text-base text-[#b88e3a]">{hud.kmh}</b> km/h
+            <b className="font-body text-base font-extrabold text-[#f47724] tabular-nums">{hud.kmh}</b> km/h
           </span>
-          <span className="hidden h-3 w-px bg-navy/25 sm:inline-block" />
-          <span className="hidden text-navy/75 sm:inline">{hud.label}</span>
+          <span className="h-3 w-px bg-[#172b42]/25" />
+          <span className="text-[#172b42]/75">{hud.label}</span>
         </div>
 
         {/* Frosted 4-Stop Progress Bar: Lucknow -> Ayodhya -> Prayagraj -> Varanasi */}
@@ -866,24 +961,47 @@ export default function RoadTrip() {
 
         {/* Glassmorphic StopCard floating cleanly ABOVE the scenic highway */}
         <div
-          className="absolute inset-x-0 top-[92px] z-20 mx-auto w-[min(92%,520px)] sm:top-[102px]"
+          className="absolute inset-x-0 top-[76px] z-20 mx-auto w-[min(94%,520px)] sm:top-[102px]"
           aria-live="polite"
         >
           {active >= 0 ? (
             <StopCard key={active} i={active} pkg={STOPS[active].pkg} />
           ) : (
             <p
-              className="mx-auto w-fit rounded-full px-4 py-2 text-xs font-bold text-navy sm:text-sm"
+              className="mx-auto w-fit rounded-full px-4 py-2 text-xs font-bold text-[#172b42] sm:text-sm"
               style={GLASS_CARD_STYLE}
             >
               Best Route: Lucknow → Ayodhya (NH-27) → Prayagraj (NH-330) → Varanasi (NH-19)
             </p>
           )}
+
+          {/* Mobile-only HUD + Skip Route row neatly below StopCard — zero overlap on SUV, wheels, or temple! */}
+          <div className="mt-2.5 flex items-center justify-between gap-2 sm:hidden">
+            <div
+              className="flex items-center gap-2 rounded-full px-3 py-1.5 text-[10.5px] font-bold text-[#172b42]"
+              style={GLASS_CARD_STYLE}
+            >
+              <span>
+                <b className="font-body text-xs font-extrabold text-[#172b42] tabular-nums">{hud.km}</b>/{TOTAL_CIRCUIT_KM} km
+              </span>
+              <span className="h-3 w-px bg-[#172b42]/25" />
+              <span>
+                <b className="font-body text-xs font-extrabold text-[#f47724] tabular-nums">{hud.kmh}</b> km/h
+              </span>
+            </div>
+            <a
+              href="#gallery"
+              className="rounded-full border border-white/40 bg-[#172b42]/90 px-3.5 py-1.5 text-[10.5px] font-bold text-white shadow-md transition hover:bg-[#f47724]"
+            >
+              Skip Route ↓
+            </a>
+          </div>
         </div>
 
+        {/* Desktop Skip Route button cleanly in top-right sky corner */}
         <a
           href="#gallery"
-          className="absolute bottom-[68px] right-3 z-20 rounded-full border border-white/50 bg-navy/90 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-lg backdrop-blur-sm transition hover:bg-gold hover:text-navy sm:bottom-4 sm:right-5 sm:text-xs"
+          className="absolute right-5 top-4 z-20 hidden rounded-full border border-white/40 bg-[#172b42]/90 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-sm transition hover:bg-[#f47724] hover:text-white sm:inline-flex"
         >
           Skip Route ↓
         </a>

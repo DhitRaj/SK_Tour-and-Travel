@@ -1,19 +1,19 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { areas, gallery, reviews, site, wa, why } from '../data/site'
+import { areas, reviews, site, wa, why } from '../data/site'
 import { SecHead } from './Cards'
 
-// Exact 4x3 = 12 cells on desktop (md:grid-cols-4) & 2x4 on mobile — zero orphan rows!
+// Exact 4x3 = 12 cells on desktop (md:grid-cols-4) & 2x5 = 10 cells on mobile — zero orphan rows!
 const SPANS = [
-  'md:col-span-2 md:row-span-2', // g1 (4 cells)
-  '',                            // g2 (1 cell)
-  '',                            // g3 (1 cell)
-  '',                            // g4 (1 cell)
-  '',                            // g5 (1 cell)
-  '',                            // g6 (1 cell)
-  '',                            // g7 (1 cell)
-  'md:col-span-2',               // g8 — Luxury Bus wide finale (2 cells)
+  'col-span-2 md:col-span-2 md:row-span-2', // g1 (2 mobile / 4 desktop)
+  '',                                       // g2 (1 cell)
+  '',                                       // g3 (1 cell)
+  '',                                       // g4 (1 cell)
+  '',                                       // g5 (1 cell)
+  '',                                       // g6 (1 cell)
+  '',                                       // g7 (1 cell)
+  'col-span-2 md:col-span-2',               // g8 — wide finale (2 mobile / 2 desktop)
 ]
 
 const FAQS = [
@@ -43,16 +43,37 @@ const FAQS = [
   ],
 ]
 
+const GALLERY_PHOTOS = [
+  { src: '/assets/destinations/ayodhya.webp', alt: 'Ayodhya Shri Ram Mandir at golden hour' },
+  { src: '/assets/destinations/varanasi.webp', alt: 'Varanasi Dashashwamedh Ghat Ganga Aarti' },
+  { src: '/assets/destinations/lucknow.webp', alt: 'Lucknow Bara Imambara heritage domes' },
+  { src: '/assets/destinations/prayagraj.webp', alt: 'Prayagraj Triveni Sangam sunrise boats' },
+  { src: '/assets/destinations/naimisharanya.webp', alt: 'Naimisharanya Chakra Teerth morning light' },
+  { src: '/brand/hero-bara-imambara.webp', alt: 'Bara Imambara courtyard arches in Lucknow' },
+  { src: '/brand/hero-lucknow-bright.webp', alt: 'Rumi Darwaza Lucknow with executive white sedan' },
+  { src: '/assets/destinations/up.webp', alt: 'Scenic Uttar Pradesh expressway at sunrise' },
+]
+
 export function Gallery() {
   const [activeIdx, setActiveIdx] = useState(-1)
+  const [touchStartX, setTouchStartX] = useState(null)
+
+  const handleTouchStart = (e) => setTouchStartX(e.touches[0].clientX)
+  const handleTouchEnd = (e) => {
+    if (touchStartX === null) return
+    const delta = e.changedTouches[0].clientX - touchStartX
+    if (delta > 50) setActiveIdx((i) => (i - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length)
+    else if (delta < -50) setActiveIdx((i) => (i + 1) % GALLERY_PHOTOS.length)
+    setTouchStartX(null)
+  }
 
   useEffect(() => {
     if (activeIdx < 0) return
     document.body.style.overflow = 'hidden'
     const onKey = (e) => {
       if (e.key === 'Escape') setActiveIdx(-1)
-      else if (e.key === 'ArrowRight') setActiveIdx((i) => (i + 1) % gallery.length)
-      else if (e.key === 'ArrowLeft') setActiveIdx((i) => (i - 1 + gallery.length) % gallery.length)
+      else if (e.key === 'ArrowRight') setActiveIdx((i) => (i + 1) % GALLERY_PHOTOS.length)
+      else if (e.key === 'ArrowLeft') setActiveIdx((i) => (i - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length)
     }
     window.addEventListener('keydown', onKey)
     return () => {
@@ -62,7 +83,7 @@ export function Gallery() {
   }, [activeIdx])
 
   return (
-    <section id="gallery" className="section">
+    <section id="gallery" className="section bg-[#f8f1e9]">
       <div className="container">
         <SecHead
           title="On the road"
@@ -73,22 +94,28 @@ export function Gallery() {
             </a>
           }
         />
-        <div className="grid auto-rows-[130px] grid-cols-2 gap-2.5 sm:auto-rows-[155px] sm:gap-3 md:auto-rows-[170px] md:grid-cols-4">
-          {gallery.map((g, i) => (
+        <div className="grid auto-rows-[140px] grid-cols-2 gap-2.5 sm:auto-rows-[160px] sm:gap-3 md:auto-rows-[175px] md:grid-cols-4">
+          {GALLERY_PHOTOS.map((item, i) => (
             <button
-              key={g}
+              key={item.src}
               type="button"
               onClick={() => setActiveIdx(i)}
-              aria-label={`Open gallery photo ${i + 1}`}
-              className={`group relative overflow-hidden rounded-xl bg-paper text-left focus:outline-none focus:ring-2 focus:ring-brand ${SPANS[i]}`}
+              aria-label={`Open gallery photo: ${item.alt}`}
+              className={`group relative overflow-hidden rounded-2xl bg-[#ede0d1] text-left focus:outline-none focus:ring-2 focus:ring-brand ${SPANS[i]}`}
             >
               <img
-                src={`/assets/gallery/${g}.svg`}
-                alt={`${site.name} journey photo ${i + 1}`}
+                src={item.src}
+                alt={item.alt}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 loading="lazy"
               />
-              <span className="pointer-events-none absolute inset-0 bg-ink/0 transition group-hover:bg-ink/20" />
+              {/* Zero resting overlay so photos stay crisp and natural; subtle cue only on hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-[#172b42]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100"
+              >
+                View ↗
+              </span>
             </button>
           ))}
         </div>
@@ -114,11 +141,13 @@ export function Gallery() {
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex w-full max-w-4xl items-center justify-center"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative flex w-full max-w-4xl items-center justify-center touch-pan-y"
           >
             <button
               type="button"
-              onClick={() => setActiveIdx((activeIdx - 1 + gallery.length) % gallery.length)}
+              onClick={() => setActiveIdx((activeIdx - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length)}
               aria-label="Previous photo"
               className="absolute left-2 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/70 text-2xl text-white shadow-lg transition hover:bg-brand sm:left-4"
             >
@@ -126,14 +155,14 @@ export function Gallery() {
             </button>
 
             <img
-              src={`/assets/gallery/${gallery[activeIdx]}.svg`}
-              alt={`${site.name} journey photo ${activeIdx + 1}`}
+              src={GALLERY_PHOTOS[activeIdx].src}
+              alt={GALLERY_PHOTOS[activeIdx].alt}
               className="max-h-[76vh] w-auto rounded-2xl object-contain shadow-2xl"
             />
 
             <button
               type="button"
-              onClick={() => setActiveIdx((activeIdx + 1) % gallery.length)}
+              onClick={() => setActiveIdx((activeIdx + 1) % GALLERY_PHOTOS.length)}
               aria-label="Next photo"
               className="absolute right-2 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/70 text-2xl text-white shadow-lg transition hover:bg-brand sm:right-4"
             >
@@ -146,7 +175,7 @@ export function Gallery() {
             className="mt-4 flex flex-wrap items-center gap-4 text-sm text-white/90"
           >
             <span className="rounded-full bg-white/10 px-3 py-1 font-semibold">
-              {activeIdx + 1} / {gallery.length}
+              {activeIdx + 1} / {GALLERY_PHOTOS.length}
             </span>
             <a
               href={wa(
@@ -154,7 +183,7 @@ export function Gallery() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-cta px-5 py-2 font-hero text-base font-bold uppercase"
+              className="btn-cta rounded-full px-6 py-2.5 font-body text-sm font-bold tracking-wide text-white"
             >
               Book This Ride
             </a>
@@ -167,18 +196,24 @@ export function Gallery() {
 
 export function Why() {
   return (
-    <section id="why-us" className="section bg-ink text-white">
+    <section
+      id="why-us"
+      className="section relative overflow-hidden text-white"
+      style={{
+        background: 'linear-gradient(155deg, #172b42 0%, #24405f 100%)',
+      }}
+    >
       <div className="container">
         <h2 className="h-sec !text-white">Why travellers book with {site.name}</h2>
         <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {why.map(([t, d]) => (
             <div key={t} className="flex gap-4 border-t border-white/15 pt-5">
-              <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-sm font-bold text-navy">
+              <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-sm font-bold text-white">
                 ✓
               </span>
               <div>
                 <h3 className="font-hero text-xl font-bold sm:text-2xl">{t}</h3>
-                <p className="mt-1 text-sm text-white/70">{d}</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/85">{d}</p>
               </div>
             </div>
           ))}
@@ -205,12 +240,12 @@ export function Reviews() {
   const [lead, ...rest] = reviews
   const Author = ({ r, dark }) => (
     <figcaption className="flex items-center gap-3">
-      <span className="grid h-11 w-11 place-items-center rounded-full bg-gold font-bold text-navy">
+      <span className="grid h-11 w-11 place-items-center rounded-full bg-gold font-bold text-white">
         {r.i}
       </span>
       <span>
-        <b className="block">{r.n}</b>
-        <span className={`text-xs ${dark ? 'text-white/70' : 'text-slate-600'}`}>
+        <b className={`block ${dark ? 'text-white' : 'text-[#172b42]'}`}>{r.n}</b>
+        <span className={`text-xs ${dark ? 'text-white/80' : 'text-[#77736d]'}`}>
           {r.m}
         </span>
       </span>
@@ -218,7 +253,7 @@ export function Reviews() {
   )
 
   return (
-    <section id="reviews" className="section">
+    <section id="reviews" className="section bg-[#ede0d1]">
       <div className="container">
         <SecHead
           title="Verified Google Reviews"
@@ -247,14 +282,14 @@ export function Reviews() {
 
         <div className="glass-card mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 sm:p-6">
           <div className="flex items-center gap-4">
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-paper font-hero text-2xl font-extrabold text-brand shadow-inner">
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#ede0d1] font-body text-2xl font-extrabold text-[#172b42]">
               G
             </div>
             <div>
-              <p className="font-hero text-3xl font-extrabold leading-none text-ink">
-                <span className="text-[var(--cta)]">★</span> {site.rating} on Google
+              <p className="font-body text-2xl font-extrabold leading-none text-[#172b42] tabular-nums sm:text-3xl">
+                <span className="text-[#f47724]">★</span> {site.rating} on Google
               </p>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-[#77736d]">
                 Check real passenger photos, ratings &amp; feedback directly on our Google Maps profile.
               </p>
             </div>
@@ -263,17 +298,17 @@ export function Reviews() {
             href={site.google}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-cta px-6 font-hero text-lg font-bold uppercase"
+            className="btn-cta rounded-full px-6 py-3 font-body text-sm font-bold tracking-wide text-white"
           >
-            Open Google Reviews
+            Open Google Reviews →
           </a>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-5">
           <figure
-            className="flex flex-col justify-between rounded-2xl p-6 text-white sm:p-8 lg:col-span-3"
+            className="flex flex-col justify-between rounded-2xl p-6 text-white shadow-[0_18px_38px_-18px_rgba(23,43,66,0.38)] sm:p-8 lg:col-span-3"
             style={{
-              background: 'linear-gradient(135deg, var(--hero-from), var(--hero-to))',
+              background: 'linear-gradient(140deg, #172b42 0%, #24405f 100%)',
             }}
           >
             <div>
@@ -297,8 +332,8 @@ export function Reviews() {
           <div className="grid gap-6 lg:col-span-2">
             {rest.map((r) => (
               <figure key={r.n} className="glass-card rounded-2xl p-6">
-                <p className="text-sm text-[var(--cta)]">★★★★★</p>
-                <blockquote className="my-2 text-sm">“{r.t}”</blockquote>
+                <p className="text-sm text-[#f47724]">★★★★★</p>
+                <blockquote className="my-2.5 text-sm leading-relaxed text-[#172b42]">“{r.t}”</blockquote>
                 <Author r={r} />
               </figure>
             ))}
@@ -313,7 +348,7 @@ export function Faq() {
   const [openIdx, setOpenIdx] = useState(0)
 
   return (
-    <section id="faq" className="section bg-cream pt-4">
+    <section id="faq" className="section bg-[#f8f1e9]">
       <div className="container max-w-3xl">
         <SecHead
           title="Common Questions"
@@ -346,7 +381,7 @@ export function Faq() {
                   </span>
                 </button>
                 {open && (
-                  <p className="border-t border-line/60 px-5 pb-4 pt-3 text-sm leading-relaxed text-slate-600">
+                  <p className="border-t border-[#ddd0c0]/70 px-5 pb-4 pt-3 text-sm leading-relaxed text-[#77736d]">
                     {a}
                   </p>
                 )}

@@ -62,7 +62,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#173B5E',
+  themeColor: '#172B42',
 }
 
 const jsonLd = {
@@ -106,10 +106,10 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
           rel="stylesheet"
         />
-        <link rel="preload" as="image" href="/brand/intro-backdrop.jpg" />
+        <link rel="preload" as="image" href="/brand/intro-backdrop.webp" />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(sessionStorage.getItem('sk-intro-seen')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('sk-no-intro');}}catch(e){}`,

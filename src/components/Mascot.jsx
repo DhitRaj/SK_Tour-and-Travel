@@ -12,13 +12,18 @@ const POSES = {
 }
 
 // Always anchored calmly on the bottom-right corner — distinct pose per section!
-const SECTION_ORDER = ['home', 'fleet', 'packages', 'roadtrip', 'gallery', 'why-us', 'reviews', 'contact']
+const SECTION_ORDER = ['home', 'booking', 'fleet', 'packages', 'roadtrip', 'gallery', 'why-us', 'reviews', 'contact']
 
 const SCENES = {
   home: {
     pose: 'wave',
     say: 'Namaste! Kahan chalna hai? Cab ya tour choose karne ke liye tap karo!',
     cta: 'Plan Trip',
+  },
+  booking: {
+    pose: 'wave',
+    say: 'Pickup, drop aur date bharo — turant estimate aur WhatsApp booking!',
+    cta: 'Fare Calc',
   },
   fleet: {
     pose: 'point',
@@ -114,8 +119,9 @@ export default function Mascot() {
     []
   )
   const [scene, setScene] = useState('home')
+  const [pastHero, setPastHero] = useState(false)
   const [say, setSay] = useState(SCENES.home.say)
-  const [bubble, setBubble] = useState(true)
+  const [bubble, setBubble] = useState(false)
   const [reactPose, setReactPose] = useState(null)
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
@@ -171,11 +177,19 @@ export default function Mascot() {
       r.bt = setTimeout(() => setBubble(false), 5500)
     }
 
-    // Bulletproof scroll-spy (replaces brittle IntersectionObserver that got stuck on tall sections & nested #booking)
+    // Bulletproof scroll-spy: reveal guide as soon as #booking enters view, track active section cleanly
     let scrollRaf = 0
     const detectActiveSection = () => {
       scrollRaf = 0
-      const probeY = window.innerHeight * 0.42
+      const bookingEl = document.getElementById('booking')
+      if (bookingEl) {
+        const bRect = bookingEl.getBoundingClientRect()
+        setPastHero(bRect.top <= window.innerHeight * 0.88)
+      } else {
+        setPastHero(window.scrollY > 220)
+      }
+
+      const probeY = window.innerHeight * 0.48
       let matched = 'home'
       for (const id of SECTION_ORDER) {
         const el = document.getElementById(id)
@@ -350,7 +364,7 @@ export default function Mascot() {
           {/* Header */}
           <div
             className="flex items-center justify-between border-b border-gold/25 px-4 py-2.5 text-white"
-            style={{ background: 'linear-gradient(180deg, #173b5e 0%, #102a44 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #172b42 0%, #24405f 100%)' }}
           >
             <div className="flex items-center gap-3">
               <img
@@ -589,7 +603,7 @@ export default function Mascot() {
                         href={wa(`Namaste *SK TOUR & TRAVEL*,\nI want to book *${p.title}*.\nPlease share availability & fare.`)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-md bg-gold px-2.5 py-1 text-[11px] font-bold text-navy"
+                        className="rounded-md bg-gold px-2.5 py-1 text-[11px] font-bold text-white"
                       >
                         Book Tour
                       </a>
@@ -622,27 +636,27 @@ export default function Mascot() {
 
       {/* Mobile (< sm): handled by sticky bottom Call | WhatsApp | Guide bar in App.jsx */}
 
-      {/* Tablet/Desktop (sm+): Calm, Grounded Full-Body Guide (Hidden on Hero AND while drawer is open!) */}
+      {/* Tablet/Desktop (sm+): Compact, Grounded Corner Guide — appears from #booking onward, never overlaps text */}
       <div
-        className={`pointer-events-none fixed bottom-3 right-6 z-30 hidden flex-col items-end transition-all duration-300 sm:flex ${
-          scene === 'home' || open ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
+        className={`pointer-events-none fixed bottom-3 right-3 z-30 hidden flex-col items-end transition-all duration-300 sm:flex lg:right-4 ${
+          !pastHero || open ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
         }`}
-        style={{ visibility: scene === 'home' || open ? 'hidden' : 'visible' }}
+        style={{ visibility: !pastHero || open ? 'hidden' : 'visible' }}
       >
-        {/* Contextual Hinglish tip bubble */}
-        {!open && bubble && (
-          <div className="animate-g-pop pointer-events-auto relative mb-2 w-max max-w-[225px] rounded-2xl border border-line bg-card px-3.5 py-2.5 text-left text-xs leading-snug text-ink shadow-xl sm:max-w-[255px]">
+        {/* Compact contextual tip bubble (auto-closes cleanly so text stays unobstructed) */}
+        {!open && bubble && pastHero && (
+          <div className="animate-g-pop pointer-events-auto relative mb-1.5 w-max max-w-[195px] rounded-2xl border border-[#ddd0c0] bg-white px-3 py-2 text-left text-[11px] leading-snug text-[#172b42] shadow-[0_14px_30px_-14px_rgba(23,43,66,0.28)] sm:max-w-[215px]">
             <p className="font-medium">{say}</p>
             <button
               type="button"
               onClick={handleBubbleCta}
-              className="mt-2 inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-navy transition hover:brightness-105"
+              className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#f47724] px-2.5 py-1 text-[10px] font-bold text-white transition hover:bg-[#d96416]"
             >
               {sc.cta} <span aria-hidden="true">→</span>
             </button>
             <span
               aria-hidden="true"
-              className="absolute -bottom-1.5 right-10 h-3 w-3 rotate-45 border-b border-r border-line bg-card"
+              className="absolute -bottom-1.5 right-8 h-3 w-3 rotate-45 border-b border-r border-[#ddd0c0] bg-white"
             />
           </div>
         )}
@@ -676,7 +690,7 @@ export default function Mascot() {
               onClick={() => (open ? setOpen(false) : openGuide('guide'))}
               aria-label="Open SK Yatra Tour Guide"
               title="Ask SK Yatra Guide"
-              className={`pointer-events-auto group relative block h-[155px] w-[108px] cursor-pointer focus:outline-none sm:h-[205px] sm:w-[138px] lg:h-[225px] lg:w-[152px] ${reduce ? '' : 'animate-g-breathe'
+              className={`pointer-events-auto group relative block h-[132px] w-[90px] cursor-pointer focus:outline-none sm:h-[148px] sm:w-[100px] lg:h-[168px] lg:w-[114px] ${reduce ? '' : 'animate-g-breathe'
                 }`}
             >
               {Object.entries(POSES).map(([name, src]) => {
@@ -706,7 +720,7 @@ export default function Mascot() {
           <div
             ref={shadowRef}
             aria-hidden="true"
-            className="pointer-events-none -mt-2 h-3 w-20 rounded-full bg-ink/30 blur-[5px] transition-transform duration-200 will-change-transform sm:w-24"
+            className="pointer-events-none -mt-1.5 h-2.5 w-16 rounded-full bg-[#172b42]/25 blur-[4px] transition-transform duration-200 will-change-transform sm:w-20"
           />
 
           {/* Subtle label pill below when bubble closes */}
@@ -714,7 +728,7 @@ export default function Mascot() {
             <button
               type="button"
               onClick={() => openGuide('guide')}
-              className="pointer-events-auto mt-1 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg transition hover:bg-brand"
+              className="pointer-events-auto mt-1 whitespace-nowrap rounded-full bg-[#172b42] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-white shadow-md transition hover:bg-[#f47724]"
             >
               Ask Guide
             </button>

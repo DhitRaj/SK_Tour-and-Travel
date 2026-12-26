@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { site } from '../data/site'
 
 const STORAGE_KEY = 'sk-intro-seen'
-const HOLD_MS = 2000
+const HOLD_MS = 1400
 const EXIT_MS = 600
 
 // Lightweight GPU-only drifting golden bokeh dots (reduced count for zero overdraw)
@@ -127,7 +127,7 @@ export default function IntroSplash({ videoSrc = '' }) {
           />
         ) : (
           <img
-            src="/brand/intro-backdrop.jpg"
+            src="/brand/intro-backdrop.webp"
             alt=""
             aria-hidden="true"
             decoding="sync"
